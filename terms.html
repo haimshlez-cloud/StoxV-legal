@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — StoxV</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14;
+      --surface: #161a22;
+      --border: #232834;
+      --accent: #4f7cff;
+      --text: #e2e6f0;
+      --muted: #7a8299;
+      --heading: #ffffff;
+      --warning: #f59e0b;
+      --radius: 12px;
+      --max-w: 760px;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .page-wrapper {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ── Nav bar ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo span { color: var(--accent); }
+    .back-link {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    /* ── Hero ── */
+    .doc-hero { margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(79,124,255,0.15);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(79,124,255,0.3);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .doc-meta { color: var(--muted); font-size: 0.875rem; }
+
+    /* ── Table of contents ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .toc ol {
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .toc a:hover { color: var(--accent); }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 1.5rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      background: rgba(79,124,255,0.15);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    p { margin-bottom: 0.85rem; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    li { color: var(--text); }
+    strong { color: var(--heading); font-weight: 600; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Callout variants ── */
+    .callout {
+      background: rgba(79,124,255,0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+    }
+    .callout-warn {
+      background: rgba(245,158,11,0.08);
+      border-left: 3px solid var(--warning);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+      color: #fcd34d;
+    }
+
+    /* ── Disclaimer box ── */
+    .disclaimer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .disclaimer-box strong { color: var(--text); }
+
+    /* ── Divider ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+
+    /* ── Footer ── */
+    .doc-footer {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .doc-footer a { color: var(--muted); }
+    .doc-footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Top bar -->
+  <nav class="topbar">
+    <a class="logo" href="index.html">Stox<span>V</span></a>
+    <a class="back-link" href="index.html">&#8592; Back</a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="doc-hero">
+    <span class="badge">Legal</span>
+    <h1>Terms of Service</h1>
+    <p class="doc-meta">Effective date: April 24, 2026 &nbsp;&middot;&nbsp; Last updated: April 24, 2026</p>
+  </div>
+
+  <div class="callout-warn">
+    <strong>Important:</strong> StoxV provides financial information for educational and entertainment purposes only. Nothing in the Service constitutes investment advice. Please read Section 6 carefully.
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li><a href="#t1">Acceptance of Terms</a></li>
+      <li><a href="#t2">Eligibility</a></li>
+      <li><a href="#t3">Account &amp; Registration</a></li>
+      <li><a href="#t4">Subscriptions &amp; Payments</a></li>
+      <li><a href="#t5">Permitted Use &amp; Restrictions</a></li>
+      <li><a href="#t6">Financial Information Disclaimer</a></li>
+      <li><a href="#t7">Intellectual Property</a></li>
+      <li><a href="#t8">User Content</a></li>
+      <li><a href="#t9">Third-Party Services</a></li>
+      <li><a href="#t10">Disclaimer of Warranties</a></li>
+      <li><a href="#t11">Limitation of Liability</a></li>
+      <li><a href="#t12">Indemnification</a></li>
+      <li><a href="#t13">Termination</a></li>
+      <li><a href="#t14">Governing Law &amp; Disputes</a></li>
+      <li><a href="#t15">Changes to These Terms</a></li>
+      <li><a href="#t16">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section" id="t1">
+    <h2><span class="sec-num">1</span> Acceptance of Terms</h2>
+    <p>
+      These Terms of Service ("<strong>Terms</strong>") constitute a legally binding agreement between you and StoxV ("<strong>StoxV</strong>", "<strong>we</strong>", "<strong>us</strong>", or "<strong>our</strong>") governing your access to and use of the StoxV mobile application, website at <a href="https://stoxv.com">stoxv.com</a>, and all related services (collectively, the "<strong>Service</strong>").
+    </p>
+    <p>
+      By creating an account, downloading the app, or using any part of the Service, you agree to be bound by these Terms and our <a href="privacy-policy.html">Privacy Policy</a>, which is incorporated herein by reference. If you do not agree, do not use the Service.
+    </p>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section" id="t2">
+    <h2><span class="sec-num">2</span> Eligibility</h2>
+    <p>You must be at least <strong>13 years of age</strong> (or the minimum age of digital consent in your country, whichever is higher) to use the Service. By using the Service, you represent and warrant that you meet this age requirement.</p>
+    <p>If you are using the Service on behalf of an organization, you represent that you have the authority to bind that organization to these Terms.</p>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section" id="t3">
+    <h2><span class="sec-num">3</span> Account &amp; Registration</h2>
+    <p>To access most features of the Service, you must create an account. You may register using your Google account via Google OAuth 2.0. When you register, you agree to:</p>
+    <ul>
+      <li>Provide accurate and complete information</li>
+      <li>Maintain the security of your account credentials</li>
+      <li>Promptly notify us at <a href="mailto:support@stoxv.com">support@stoxv.com</a> of any unauthorized access to your account</li>
+      <li>Be responsible for all activities that occur under your account</li>
+    </ul>
+    <p>You may not share your account credentials with any other person. We reserve the right to suspend or terminate accounts that violate these Terms.</p>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section" id="t4">
+    <h2><span class="sec-num">4</span> Subscriptions &amp; Payments</h2>
+    <p>StoxV offers free and paid subscription tiers. Paid features are unlocked through in-app purchases processed by the Apple App Store or Google Play.</p>
+
+    <p><strong>Billing &amp; Renewal</strong></p>
+    <ul>
+      <li>Subscriptions are billed in advance on a recurring basis (monthly or annual) as selected at the time of purchase.</li>
+      <li>Subscriptions automatically renew at the end of each billing period unless cancelled at least 24 hours before the renewal date.</li>
+      <li>Subscription management (including cancellation) is handled through your Apple ID or Google account settings — not within the StoxV app itself.</li>
+    </ul>
+
+    <p><strong>RevenueCat</strong></p>
+    <p>
+      We use RevenueCat to manage subscription entitlements. RevenueCat receives pseudonymous usage data as described in our Privacy Policy. You can review RevenueCat's terms at <a href="https://www.revenuecat.com/terms" target="_blank" rel="noopener">revenuecat.com/terms</a>.
+    </p>
+
+    <p><strong>Refunds</strong></p>
+    <p>
+      All purchases are final and non-refundable except as required by applicable law or as provided by Apple's or Google's refund policies. To request a refund, please use the platform's native refund process:
+    </p>
+    <ul>
+      <li><strong>iOS:</strong> <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a></li>
+      <li><strong>Android:</strong> Google Play &rarr; Order History &rarr; Request a refund</li>
+    </ul>
+
+    <p><strong>Price Changes</strong></p>
+    <p>We reserve the right to change subscription prices. We will provide at least 30 days' notice before any price change takes effect for existing subscribers.</p>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section" id="t5">
+    <h2><span class="sec-num">5</span> Permitted Use &amp; Restrictions</h2>
+    <p>You may use the Service only for lawful purposes and in accordance with these Terms. You agree <strong>not</strong> to:</p>
+    <ul>
+      <li>Use the Service for any illegal purpose or in violation of any applicable law or regulation</li>
+      <li>Attempt to gain unauthorized access to any part of the Service, its servers, or any related systems</li>
+      <li>Reverse-engineer, decompile, disassemble, or otherwise attempt to derive the source code of the app</li>
+      <li>Scrape, crawl, or extract data from the Service using automated means without prior written consent</li>
+      <li>Transmit any viruses, malware, or other harmful code</li>
+      <li>Harass, abuse, or harm other users</li>
+      <li>Circumvent any access controls, rate limits, or security measures</li>
+      <li>Use the Service to develop a competing product or service</li>
+      <li>Impersonate any person or entity or misrepresent your affiliation with any person or entity</li>
+    </ul>
+    <p>Violation of these restrictions may result in immediate account termination and, where appropriate, legal action.</p>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section" id="t6">
+    <h2><span class="sec-num">6</span> Financial Information Disclaimer</h2>
+    <div class="disclaimer-box">
+      <strong>NOT INVESTMENT ADVICE.</strong> The information provided through StoxV — including stock data, charts, analysis, news, alerts, watchlists, and any other financial content — is provided for <strong>informational and educational purposes only</strong>. It does not constitute investment advice, financial advice, trading advice, or any other type of advice. StoxV is not a registered investment advisor, broker-dealer, or financial planner.
+      <br /><br />
+      You should not make any investment decision based solely on information obtained from this Service. Always conduct your own due diligence and consult a qualified financial professional before making investment decisions.
+      <br /><br />
+      <strong>Market data may be delayed.</strong> StoxV does not guarantee the accuracy, completeness, or timeliness of any financial data displayed. Past performance is not indicative of future results. Investing in securities involves risk, including the possible loss of principal.
+    </div>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="section" id="t7">
+    <h2><span class="sec-num">7</span> Intellectual Property</h2>
+    <p>
+      The Service and its original content (excluding User Content as defined below), features, functionality, design, graphics, logos, trademarks, and software are and will remain the exclusive property of StoxV and its licensors, protected by copyright, trademark, and other intellectual property laws.
+    </p>
+    <p>
+      We grant you a limited, non-exclusive, non-transferable, revocable license to access and use the Service for your personal, non-commercial use, subject to these Terms. This license does not include the right to sublicense, sell, resell, reproduce, or create derivative works.
+    </p>
+    <p>All rights not expressly granted are reserved by StoxV.</p>
+  </div>
+
+  <!-- Section 8 -->
+  <div class="section" id="t8">
+    <h2><span class="sec-num">8</span> User Content</h2>
+    <p>
+      The Service may allow you to create, submit, or store content such as watchlists, notes, or custom alerts ("<strong>User Content</strong>"). You retain ownership of your User Content.
+    </p>
+    <p>
+      By submitting User Content, you grant StoxV a worldwide, royalty-free, non-exclusive license to host, store, and display your User Content solely as necessary to provide the Service to you.
+    </p>
+    <p>You represent and warrant that your User Content does not violate any third-party rights and complies with these Terms. We reserve the right to remove User Content that violates these Terms.</p>
+  </div>
+
+  <!-- Section 9 -->
+  <div class="section" id="t9">
+    <h2><span class="sec-num">9</span> Third-Party Services</h2>
+    <p>The Service integrates with or relies upon the following third-party services:</p>
+    <ul>
+      <li><strong>Google OAuth</strong> — for user authentication. Subject to <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Google's Terms of Service</a>.</li>
+      <li><strong>RevenueCat</strong> — for subscription management. Subject to <a href="https://www.revenuecat.com/terms" target="_blank" rel="noopener">RevenueCat's Terms</a>.</li>
+      <li><strong>Supabase</strong> — for data storage and backend services. Subject to <a href="https://supabase.com/terms" target="_blank" rel="noopener">Supabase's Terms</a>.</li>
+      <li><strong>Apple App Store / Google Play</strong> — for app distribution and in-app purchases.</li>
+      <li><strong>Financial data providers</strong> — for market data, which may be subject to additional terms and may be delayed.</li>
+    </ul>
+    <p>
+      We are not responsible for the availability, accuracy, or practices of any third-party service. Your use of third-party services is governed by their respective terms.
+    </p>
+  </div>
+
+  <!-- Section 10 -->
+  <div class="section" id="t10">
+    <h2><span class="sec-num">10</span> Disclaimer of Warranties</h2>
+    <div class="disclaimer-box">
+      THE SERVICE IS PROVIDED ON AN "<strong>AS IS</strong>" AND "<strong>AS AVAILABLE</strong>" BASIS WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND UNINTERRUPTED OR ERROR-FREE SERVICE.
+      <br /><br />
+      WE DO NOT WARRANT THAT (i) THE SERVICE WILL MEET YOUR REQUIREMENTS; (ii) THE SERVICE WILL BE UNINTERRUPTED, TIMELY, SECURE, OR ERROR-FREE; (iii) ANY DATA OR CONTENT OBTAINED THROUGH THE SERVICE WILL BE ACCURATE OR RELIABLE; OR (iv) ANY ERRORS WILL BE CORRECTED.
+    </div>
+  </div>
+
+  <!-- Section 11 -->
+  <div class="section" id="t11">
+    <h2><span class="sec-num">11</span> Limitation of Liability</h2>
+    <div class="disclaimer-box">
+      TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL STOXV, ITS OFFICERS, DIRECTORS, EMPLOYEES, AGENTS, OR LICENSORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES — INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, LOSS OF DATA, LOSS OF INVESTMENT VALUE, GOODWILL, OR OTHER INTANGIBLE LOSSES — ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE THE SERVICE, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+      <br /><br />
+      OUR TOTAL CUMULATIVE LIABILITY TO YOU FOR ALL CLAIMS ARISING OUT OF OR RELATED TO THE SERVICE SHALL NOT EXCEED THE GREATER OF (a) THE AMOUNT YOU PAID TO STOXV IN THE TWELVE (12) MONTHS PRIOR TO THE EVENT GIVING RISE TO THE CLAIM, OR (b) ONE HUNDRED US DOLLARS (USD $100).
+      <br /><br />
+      Some jurisdictions do not allow the exclusion or limitation of certain damages, so the above limitations may not apply to you.
+    </div>
+  </div>
+
+  <!-- Section 12 -->
+  <div class="section" id="t12">
+    <h2><span class="sec-num">12</span> Indemnification</h2>
+    <p>
+      You agree to defend, indemnify, and hold harmless StoxV and its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses (including reasonable legal fees) arising out of or in any way connected with: (i) your access to or use of the Service; (ii) your violation of these Terms; (iii) your violation of any third-party right, including any intellectual property or privacy right; or (iv) any claim that your User Content caused damage to a third party.
+    </p>
+  </div>
+
+  <!-- Section 13 -->
+  <div class="section" id="t13">
+    <h2><span class="sec-num">13</span> Termination</h2>
+    <p>
+      You may stop using the Service and delete your account at any time via <strong>Settings &rarr; Account &rarr; Delete Account</strong> within the app.
+    </p>
+    <p>
+      We may suspend or terminate your access to the Service at any time, with or without cause, and with or without notice, including if we reasonably believe you have violated these Terms. Upon termination, your right to use the Service will immediately cease.
+    </p>
+    <p>
+      Sections 6, 7, 10, 11, 12, and 14 survive termination.
+    </p>
+  </div>
+
+  <!-- Section 14 -->
+  <div class="section" id="t14">
+    <h2><span class="sec-num">14</span> Governing Law &amp; Disputes</h2>
+    <p>
+      These Terms are governed by and construed in accordance with the laws of the <strong>State of Delaware, United States</strong>, without regard to its conflict of law provisions.
+    </p>
+    <p>
+      Any dispute arising from or relating to these Terms or the Service shall first be attempted to be resolved informally by contacting us at <a href="mailto:legal@stoxv.com">legal@stoxv.com</a>. If the dispute is not resolved within 30 days, it shall be submitted to binding arbitration in accordance with the rules of the American Arbitration Association (AAA), except that either party may seek injunctive or other equitable relief in a court of competent jurisdiction.
+    </p>
+    <p>
+      <strong>Class Action Waiver:</strong> You agree that any arbitration or proceeding shall be limited to the dispute between StoxV and you individually. You waive any right to participate in a class-action lawsuit or class-wide arbitration.
+    </p>
+    <p>If you are a consumer resident of the European Union, you may also be entitled to submit complaints to your local data protection authority.</p>
+  </div>
+
+  <!-- Section 15 -->
+  <div class="section" id="t15">
+    <h2><span class="sec-num">15</span> Changes to These Terms</h2>
+    <p>
+      We reserve the right to modify these Terms at any time. When we make material changes, we will update the "Last updated" date and, where appropriate, notify you via in-app notification or email at least <strong>14 days</strong> before the changes take effect. Your continued use of the Service after the effective date constitutes your acceptance of the revised Terms.
+    </p>
+    <p>If you do not agree to the updated Terms, you must stop using the Service and delete your account before the effective date.</p>
+  </div>
+
+  <!-- Section 16 -->
+  <div class="section" id="t16">
+    <h2><span class="sec-num">16</span> Contact Us</h2>
+    <p>If you have questions about these Terms, please contact us:</p>
+    <ul>
+      <li><strong>General / Legal:</strong> <a href="mailto:legal@stoxv.com">legal@stoxv.com</a></li>
+      <li><strong>Support:</strong> <a href="mailto:support@stoxv.com">support@stoxv.com</a></li>
+      <li><strong>Website:</strong> <a href="https://stoxv.com">stoxv.com</a></li>
+    </ul>
+  </div>
+
+  <hr />
+
+  <footer class="doc-footer">
+    <p>&copy; 2026 StoxV &mdash; <a href="index.html">Legal Hub</a> &middot; <a href="privacy-policy.html">Privacy Policy</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

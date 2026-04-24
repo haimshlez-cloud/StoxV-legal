@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — StoxV</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14;
+      --surface: #161a22;
+      --border: #232834;
+      --accent: #4f7cff;
+      --text: #e2e6f0;
+      --muted: #7a8299;
+      --heading: #ffffff;
+      --radius: 12px;
+      --max-w: 760px;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .page-wrapper {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ── Nav bar ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo span { color: var(--accent); }
+    .back-link {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    /* ── Hero ── */
+    .doc-hero {
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(79,124,255,0.15);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(79,124,255,0.3);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .doc-meta {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    /* ── Table of contents ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .toc ol {
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .toc a:hover { color: var(--accent); }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 1.5rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      background: rgba(79,124,255,0.15);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    p { margin-bottom: 0.85rem; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    li { color: var(--text); }
+    strong { color: var(--heading); font-weight: 600; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Provider cards ── */
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .provider-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+    }
+    .provider-card .provider-name {
+      font-weight: 700;
+      color: var(--heading);
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+    .provider-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .provider-card a {
+      font-size: 0.8rem;
+    }
+
+    /* ── Callout ── */
+    .callout {
+      background: rgba(79,124,255,0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    /* ── Divider ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+
+    /* ── Footer ── */
+    .doc-footer {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .doc-footer a { color: var(--muted); }
+    .doc-footer a:hover { color: var(--accent); }
+
+    @media (max-width: 480px) {
+      .provider-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Top bar -->
+  <nav class="topbar">
+    <a class="logo" href="index.html">Stox<span>V</span></a>
+    <a class="back-link" href="index.html">&#8592; Back</a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="doc-hero">
+    <span class="badge">Legal</span>
+    <h1>Privacy Policy</h1>
+    <p class="doc-meta">Effective date: April 24, 2026 &nbsp;&middot;&nbsp; Last updated: April 24, 2026</p>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li><a href="#s1">Who We Are</a></li>
+      <li><a href="#s2">Information We Collect</a></li>
+      <li><a href="#s3">Google Sign-In</a></li>
+      <li><a href="#s4">Payments via RevenueCat</a></li>
+      <li><a href="#s5">Data Storage via Supabase</a></li>
+      <li><a href="#s6">How We Use Your Information</a></li>
+      <li><a href="#s7">Sharing &amp; Disclosure</a></li>
+      <li><a href="#s8">Data Retention</a></li>
+      <li><a href="#s9">Your Rights &amp; Choices</a></li>
+      <li><a href="#s10">Security</a></li>
+      <li><a href="#s11">Children's Privacy</a></li>
+      <li><a href="#s12">Changes to This Policy</a></li>
+      <li><a href="#s13">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section" id="s1">
+    <h2><span class="sec-num">1</span> Who We Are</h2>
+    <p>
+      StoxV ("<strong>StoxV</strong>", "<strong>we</strong>", "<strong>us</strong>", or "<strong>our</strong>") operates the StoxV mobile application and the website <a href="https://stoxv.com">stoxv.com</a>. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Service. Please read it carefully. If you do not agree with the terms of this Privacy Policy, please do not access or use the Service.
+    </p>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section" id="s2">
+    <h2><span class="sec-num">2</span> Information We Collect</h2>
+    <p>We collect information in the following ways:</p>
+    <ul>
+      <li><strong>Information you provide directly</strong> — name, email address, profile photo, and any content you create or upload within the app.</li>
+      <li><strong>Authentication data</strong> — identity tokens and profile information provided by Google when you sign in via Google OAuth.</li>
+      <li><strong>Purchase &amp; subscription data</strong> — transaction records, subscription status, and entitlement information processed through RevenueCat.</li>
+      <li><strong>Usage data</strong> — app interactions, feature usage, crash reports, and diagnostic data collected to improve the Service.</li>
+      <li><strong>Device data</strong> — device type, operating system version, unique device identifiers, IP address, and time zone.</li>
+    </ul>
+    <p>We do <strong>not</strong> collect or store raw payment card numbers. All financial transactions are handled by Apple / Google in-app purchase infrastructure and RevenueCat.</p>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section" id="s3">
+    <h2><span class="sec-num">3</span> Google Sign-In</h2>
+    <div class="callout">
+      StoxV uses Google OAuth 2.0 for authentication. By signing in with Google you authorize us to receive the data described below.
+    </div>
+    <p>When you authenticate with Google, we receive the following data from Google:</p>
+    <ul>
+      <li>Your Google account email address</li>
+      <li>Your display name and profile picture URL</li>
+      <li>A unique Google user ID (sub claim) used solely to identify your account</li>
+    </ul>
+    <p>We do <strong>not</strong> request access to your Google Drive, Gmail, contacts, or any other Google service beyond basic profile information. We do not store your Google password.</p>
+    <p>Google's own privacy practices are governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. You can revoke StoxV's access at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a> page.</p>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section" id="s4">
+    <h2><span class="sec-num">4</span> Payments via RevenueCat</h2>
+    <p>
+      In-app purchases and subscriptions are processed through Apple App Store or Google Play. We use <strong>RevenueCat</strong> as our subscription management platform to track entitlements and subscription lifecycle events (purchases, renewals, cancellations, refunds).
+    </p>
+    <p>RevenueCat may receive:</p>
+    <ul>
+      <li>A pseudonymous app user ID (we never send your name or email to RevenueCat)</li>
+      <li>Purchase receipt data from Apple/Google</li>
+      <li>Subscription status and renewal dates</li>
+      <li>Device type and operating system version</li>
+    </ul>
+    <p>
+      RevenueCat does <strong>not</strong> process raw credit card data. All financial transactions occur entirely within the App Store or Google Play infrastructure. RevenueCat's data practices are described in the <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a>.
+    </p>
+    <div class="provider-grid">
+      <div class="provider-card">
+        <div class="provider-name">RevenueCat</div>
+        <p>Subscription management &amp; entitlement tracking</p>
+        <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">Privacy Policy &#8599;</a>
+      </div>
+      <div class="provider-card">
+        <div class="provider-name">Apple App Store</div>
+        <p>iOS in-app purchase processing</p>
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Privacy Policy &#8599;</a>
+      </div>
+      <div class="provider-card">
+        <div class="provider-name">Google Play</div>
+        <p>Android in-app purchase processing</p>
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section" id="s5">
+    <h2><span class="sec-num">5</span> Data Storage via Supabase</h2>
+    <p>
+      User account data, app content, and preferences are stored in <strong>Supabase</strong>, an open-source Backend-as-a-Service platform. Supabase stores data in PostgreSQL databases hosted on AWS infrastructure.
+    </p>
+    <p>Data stored in Supabase includes:</p>
+    <ul>
+      <li>Your user profile (name, email, avatar URL)</li>
+      <li>App-generated content you create within StoxV</li>
+      <li>User preferences and settings</li>
+      <li>Subscription entitlement records synced from RevenueCat</li>
+    </ul>
+    <p>
+      Supabase applies encryption at rest and in transit (TLS 1.2+). Access to your data is controlled via Row-Level Security (RLS) policies, meaning only your authenticated account can read or modify your own records. Supabase's data practices are described in the <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a>.
+    </p>
+    <p>Data is currently stored in the <strong>United States</strong>. If you are accessing the Service from outside the US, please be aware that your information may be transferred to and processed in the US.</p>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section" id="s6">
+    <h2><span class="sec-num">6</span> How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Create and manage your account and authenticate your identity</li>
+      <li>Provide, operate, and maintain the StoxV Service</li>
+      <li>Process and fulfill subscription purchases and grant feature entitlements</li>
+      <li>Send you transactional messages (e.g., purchase confirmations, security alerts)</li>
+      <li>Respond to your support requests and inquiries</li>
+      <li>Monitor, analyze, and improve app performance and user experience</li>
+      <li>Detect and prevent fraud, abuse, or violations of our Terms of Service</li>
+      <li>Comply with applicable legal obligations</li>
+    </ul>
+    <p>We do <strong>not</strong> sell your personal information. We do not use your data for third-party advertising or behavioral profiling.</p>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="section" id="s7">
+    <h2><span class="sec-num">7</span> Sharing &amp; Disclosure</h2>
+    <p>We share your information only in the following limited circumstances:</p>
+    <ul>
+      <li><strong>Service Providers</strong> — We share data with Supabase and RevenueCat solely to operate the Service, as described in Sections 4 and 5.</li>
+      <li><strong>Authentication</strong> — We share necessary tokens with Google to verify your identity, as described in Section 3.</li>
+      <li><strong>Legal Requirements</strong> — We may disclose information if required by law, subpoena, or other legal process, or to protect the rights, safety, or property of StoxV, our users, or the public.</li>
+      <li><strong>Business Transfers</strong> — If StoxV is involved in a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction. We will provide notice before your data is transferred and becomes subject to a different privacy policy.</li>
+    </ul>
+    <p>We do not sell, rent, or trade your personal information to any third party for marketing purposes.</p>
+  </div>
+
+  <!-- Section 8 -->
+  <div class="section" id="s8">
+    <h2><span class="sec-num">8</span> Data Retention</h2>
+    <p>
+      We retain your personal information for as long as your account is active or as needed to provide the Service. If you delete your account, we will delete or anonymize your personal data within <strong>30 days</strong>, except where we are required to retain it for legal or financial compliance purposes (e.g., transaction records may be retained for up to 7 years as required by applicable tax law).
+    </p>
+    <p>Aggregated, anonymized analytics data that cannot be linked back to you may be retained indefinitely.</p>
+  </div>
+
+  <!-- Section 9 -->
+  <div class="section" id="s9">
+    <h2><span class="sec-num">9</span> Your Rights &amp; Choices</h2>
+    <p>Depending on your jurisdiction, you may have the following rights regarding your personal data:</p>
+    <ul>
+      <li><strong>Access</strong> — Request a copy of the personal data we hold about you.</li>
+      <li><strong>Correction</strong> — Request that we correct inaccurate or incomplete data.</li>
+      <li><strong>Deletion</strong> — Request that we delete your account and personal data.</li>
+      <li><strong>Portability</strong> — Request your data in a machine-readable format.</li>
+      <li><strong>Objection / Restriction</strong> — Object to or request restriction of certain processing activities.</li>
+      <li><strong>Withdraw Consent</strong> — Where processing is based on consent, you may withdraw it at any time without affecting the lawfulness of prior processing.</li>
+    </ul>
+    <p>
+      To exercise any of these rights, please contact us at <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a>. We will respond within 30 days. You may also delete your account directly within the app under <strong>Settings &rarr; Account &rarr; Delete Account</strong>.
+    </p>
+    <p><strong>California Residents (CCPA):</strong> You have the right to know what personal information we collect, to request deletion, and to opt out of any sale of personal information (we do not sell your data). To submit a request, email <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a>.</p>
+  </div>
+
+  <!-- Section 10 -->
+  <div class="section" id="s10">
+    <h2><span class="sec-num">10</span> Security</h2>
+    <p>
+      We implement industry-standard technical and organizational measures to protect your information, including TLS encryption in transit, AES-256 encryption at rest in Supabase, and Row-Level Security policies to prevent unauthorized data access. Authentication sessions use short-lived JWTs.
+    </p>
+    <p>
+      No method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to protect your personal information, we cannot guarantee its absolute security. In the event of a data breach that affects your rights, we will notify you as required by applicable law.
+    </p>
+  </div>
+
+  <!-- Section 11 -->
+  <div class="section" id="s11">
+    <h2><span class="sec-num">11</span> Children's Privacy</h2>
+    <p>
+      StoxV is not directed to children under the age of <strong>13</strong> (or under 16 in the European Economic Area). We do not knowingly collect personal information from children. If you believe we have inadvertently collected data from a child, please contact us immediately at <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a> and we will delete the information promptly.
+    </p>
+  </div>
+
+  <!-- Section 12 -->
+  <div class="section" id="s12">
+    <h2><span class="sec-num">12</span> Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. When we make material changes, we will update the "Last updated" date at the top of this page and, where appropriate, notify you via in-app notification or email. Your continued use of the Service after any changes constitutes your acceptance of the updated policy.
+    </p>
+  </div>
+
+  <!-- Section 13 -->
+  <div class="section" id="s13">
+    <h2><span class="sec-num">13</span> Contact Us</h2>
+    <p>If you have questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a></li>
+      <li><strong>Website:</strong> <a href="https://stoxv.com">stoxv.com</a></li>
+    </ul>
+  </div>
+
+  <hr />
+
+  <footer class="doc-footer">
+    <p>&copy; 2026 StoxV &mdash; <a href="index.html">Legal Hub</a> &middot; <a href="terms-of-service.html">Terms of Service</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
