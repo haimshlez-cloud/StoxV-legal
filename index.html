@@ -1,445 +1,825 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StoxV — Smart Inventory Management</title>
-  <meta name="description" content="Manage inventory, scan barcodes, track documents, and share warehouses — in 6 languages. Free to start." />
-  <meta property="og:title" content="StoxV — Smart Inventory Management" />
-  <meta property="og:description" content="Scan barcodes, store documents, share warehouses. Free to start." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://stoxv.com" />
-  <meta property="og:image" content="https://stoxv.com/icon.png" />
-  <link rel="icon" type="image/png" href="/icon.png" />
-  <link rel="apple-touch-icon" href="/icon.png" />
+  <title>StoxV – ניהול מלאי חכם</title>
+
+  <!-- Google Fonts: Assistant (covers Hebrew, Latin, Cyrillic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Assistant', 'sans-serif'] },
+          colors: {
+            brand: {
+              50:'#f0fdf4', 100:'#dcfce7', 200:'#bbf7d0', 300:'#86efac',
+              400:'#4ade80', 500:'#22c55e', 600:'#16a34a', 700:'#15803d',
+              800:'#166534', 900:'#14532d',
+            },
+            dark:    '#0f1117',
+            surface: '#1a1d27',
+            muted:   '#6b7280',
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg:       #0d0f14;
-      --surface:  #161a22;
-      --surface2: #1e2330;
-      --border:   #232834;
-      --accent:   #4f7cff;
-      --accent2:  #7c5cfc;
-      --green:    #22c55e;
-      --text:     #e2e6f0;
-      --muted:    #7a8299;
-      --heading:  #ffffff;
-      --radius:   14px;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 1rem;
-      line-height: 1.7;
-    }
+    * { font-family: 'Assistant', sans-serif; }
 
-    /* ── Nav ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 2rem;
-      background: rgba(13,15,20,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo { font-size: 1.35rem; font-weight: 800; color: var(--heading); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
-    .nav-logo img { width: 30px; height: 30px; border-radius: 7px; }
-    .nav-logo span { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      background: var(--accent); color: #fff !important;
-      padding: 0.5rem 1.25rem; border-radius: 8px;
-      font-weight: 600; font-size: 0.9rem !important;
-      transition: opacity 0.2s !important;
-    }
-    .nav-cta:hover { opacity: 0.88; }
+    /* Gradient orbs */
+    .orb { position:absolute; border-radius:9999px; filter:blur(80px); opacity:.15; pointer-events:none; }
+    .orb-green  { background:#22c55e; }
+    .orb-teal   { background:#2dd4bf; }
+    .orb-purple { background:#818cf8; }
 
-    /* ── Hero ── */
-    .hero {
-      text-align: center;
-      padding: 5rem 1.5rem 4rem;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .hero-icon { width: 88px; height: 88px; border-radius: 20px; margin: 0 auto 1.5rem; display: block; box-shadow: 0 8px 32px rgba(79,200,100,0.25); }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(79,124,255,0.12);
-      border: 1px solid rgba(79,124,255,0.3);
-      color: var(--accent);
-      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; padding: 0.35rem 0.9rem;
-      border-radius: 999px; margin-bottom: 1.5rem;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      font-weight: 800; line-height: 1.15;
-      color: var(--heading); margin-bottom: 1.25rem;
-    }
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero p {
-      font-size: 1.15rem; color: var(--muted);
-      max-width: 540px; margin: 0 auto 2rem;
-    }
-    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff; padding: 0.85rem 2rem;
-      border-radius: 10px; font-weight: 700; font-size: 1rem;
-      text-decoration: none; transition: opacity 0.2s; box-shadow: 0 4px 20px rgba(79,124,255,0.35);
-    }
-    .btn-primary:hover { opacity: 0.88; }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      border: 1px solid var(--border); color: var(--text);
-      padding: 0.85rem 2rem; border-radius: 10px;
-      font-weight: 600; font-size: 1rem; text-decoration: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--accent); background: var(--surface); }
-    .hero-sub {
-      margin-top: 1.75rem; font-size: 0.82rem; color: var(--muted);
-      display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;
-    }
-    .hero-sub span { display: flex; align-items: center; gap: 0.3rem; }
+    /* Glass card */
+    .glass { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(12px); }
 
-    /* ── Section wrapper ── */
-    section { padding: 4.5rem 1.5rem; }
-    .section-inner { max-width: 1080px; margin: 0 auto; }
-    .section-label {
-      text-align: center; font-size: 0.78rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 0.75rem;
+    /* Store buttons */
+    .store-btn {
+      display:inline-flex; align-items:center; gap:10px;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15);
+      border-radius:14px; padding:12px 22px; color:#f9fafb;
+      font-size:.85rem; font-weight:600; cursor:pointer;
+      transition:background .2s,transform .15s; text-decoration:none;
+      backdrop-filter:blur(8px);
     }
-    .section-title {
-      text-align: center; font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-      font-weight: 800; color: var(--heading); margin-bottom: 0.75rem;
-    }
-    .section-sub {
-      text-align: center; color: var(--muted); font-size: 1rem;
-      max-width: 520px; margin: 0 auto 3rem;
-    }
+    .store-btn:hover { background:rgba(255,255,255,.1); transform:translateY(-2px); }
+    .store-btn .coming { font-size:.65rem; font-weight:400; opacity:.55; display:block; margin-top:1px; }
 
-    /* ── Features grid ── */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-    .feature-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .feature-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .feature-icon { font-size: 2rem; margin-bottom: 0.75rem; }
-    .feature-title { font-size: 1.05rem; font-weight: 700; color: var(--heading); margin-bottom: 0.4rem; }
-    .feature-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    /* Feature cards */
+    .feature-card { transition:transform .2s,box-shadow .2s; }
+    .feature-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(34,197,94,.12); }
 
-    /* ── Plans ── */
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
-    .plan-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.5rem;
-      display: flex; flex-direction: column; gap: 0.5rem;
-      transition: border-color 0.2s;
-    }
-    .plan-card.featured {
-      border-color: var(--accent);
-      background: linear-gradient(160deg, #1a2040 0%, var(--surface) 100%);
-    }
-    .plan-badge-featured {
-      display: inline-block;
-      background: var(--accent); color: #fff;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; padding: 0.2rem 0.6rem;
-      border-radius: 999px; align-self: flex-start; margin-bottom: 0.25rem;
-    }
-    .plan-emoji { font-size: 1.75rem; }
-    .plan-name { font-size: 1.1rem; font-weight: 800; color: var(--heading); }
-    .plan-tagline { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.5rem; }
-    .plan-price { font-size: 1.5rem; font-weight: 800; color: var(--heading); }
-    .plan-price span { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
-    .plan-divider { height: 1px; background: var(--border); margin: 0.75rem 0; }
-    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-    .plan-features li { font-size: 0.85rem; color: var(--muted); display: flex; align-items: flex-start; gap: 0.5rem; }
-    .plan-features li::before { content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    /* Nav links */
+    .nav-link { color:#9ca3af; transition:color .2s; }
+    .nav-link:hover { color:#f9fafb; }
 
-    /* ── Language strip ── */
-    .lang-strip {
-      background: var(--surface2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-    }
-    .lang-strip-inner {
-      max-width: 1080px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1.5rem;
-    }
-    .lang-strip-text h3 { font-size: 1.1rem; font-weight: 700; color: var(--heading); margin-bottom: 0.25rem; }
-    .lang-strip-text p { font-size: 0.9rem; color: var(--muted); }
-    .lang-flags { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-    .lang-flag {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 0.4rem 0.75rem;
-      font-size: 0.85rem; color: var(--text);
-    }
+    /* Badge pill */
+    .badge { display:inline-block; background:rgba(34,197,94,.12); color:#4ade80; border:1px solid rgba(34,197,94,.25); border-radius:999px; font-size:.75rem; font-weight:700; padding:4px 14px; letter-spacing:.04em; }
 
-    /* ── CTA banner ── */
-    .cta-banner {
-      background: linear-gradient(135deg, #1a2448 0%, #16203a 100%);
-      border: 1px solid rgba(79,124,255,0.25);
-      border-radius: var(--radius); padding: 3rem 2rem;
-      text-align: center; margin: 0 auto;
-      max-width: 640px;
+    /* Email input */
+    input[type="email"] {
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+      border-radius:10px; color:#f9fafb; padding:12px 18px;
+      font-family:'Assistant',sans-serif; font-size:1rem; outline:none;
+      transition:border-color .2s;
     }
-    .cta-banner h2 { font-size: 1.75rem; font-weight: 800; color: var(--heading); margin-bottom: 0.75rem; }
-    .cta-banner p { color: var(--muted); margin-bottom: 1.75rem; }
+    input[type="email"]::placeholder { color:#6b7280; }
+    input[type="email"]:focus { border-color:#22c55e; }
 
-    /* ── Footer ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 1.5rem;
+    /* Fade-up animation */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
     }
-    .footer-inner {
-      max-width: 1080px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-logo { font-size: 1.1rem; font-weight: 800; color: var(--text); }
-    .footer-logo span { color: var(--accent); }
-    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--accent); }
-    .footer-copy { color: var(--muted); font-size: 0.8rem; }
+    .animate-fadeup           { animation:fadeUp .7s ease both; }
+    .delay-1                  { animation-delay:.15s; }
+    .delay-2                  { animation-delay:.3s; }
+    .delay-3                  { animation-delay:.45s; }
 
-    /* ── Divider ── */
-    .section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
-
-    @media (max-width: 640px) {
-      nav { padding: 0.85rem 1.25rem; }
-      .nav-links { gap: 1rem; }
-      .hero { padding: 3.5rem 1.25rem 3rem; }
-      section { padding: 3rem 1.25rem; }
-      .lang-strip-inner { flex-direction: column; align-items: flex-start; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
+    /* ── Language switcher ── */
+    #langMenu { inset-inline-end:0; }
+    .lang-option { display:flex; align-items:center; gap:10px; width:100%; padding:9px 16px; font-size:.875rem; color:#d1d5db; background:transparent; border:none; cursor:pointer; transition:background .15s,color .15s; text-align:start; }
+    .lang-option:hover { background:rgba(255,255,255,.06); color:#f9fafb; }
+    .lang-option.active { color:#4ade80; background:rgba(34,197,94,.08); }
   </style>
 </head>
-<body>
 
-  <!-- ── Navigation ── -->
-  <nav>
-    <a class="nav-logo" href="/"><img src="/icon.png" alt="StoxV" />Stox<span>V</span></a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#plans">Plans</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="mailto:hello@stoxv.com">Contact</a>
-      <a class="nav-cta" href="https://play.google.com/store" target="_blank" rel="noopener">📲 Get the App</a>
-    </div>
-  </nav>
+<body class="bg-dark text-gray-100 overflow-x-hidden">
 
-  <!-- ── Hero ── -->
-  <div class="hero">
-    <img class="hero-icon" src="/icon.png" alt="StoxV App Icon" />
-    <div class="hero-badge">📦 Inventory Management</div>
-    <h1>Your inventory.<br /><span>Under control.</span></h1>
-    <p>Scan barcodes, track documents, share warehouses, and manage your stock — all in one place, in 6 languages. Free to start.</p>
-    <div class="hero-btns">
-      <a class="btn-primary" href="https://play.google.com/store" target="_blank" rel="noopener">
-        ▶ Google Play
-      </a>
-      <a class="btn-secondary" href="https://apps.apple.com" target="_blank" rel="noopener">
-         App Store
-      </a>
-    </div>
-    <div class="hero-sub">
-      <span>✅ Free to start</span>
-      <span>✅ No credit card required</span>
-      <span>✅ Works offline</span>
+<!-- ══════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════ -->
+<header class="sticky top-0 z-50 border-b border-white/5" style="background:rgba(15,17,23,.85);backdrop-filter:blur(16px)">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 flex-shrink-0">
+      <img src="stoxv_icon.jpg" alt="StoxV" class="w-9 h-9 rounded-xl object-cover" />
+      <span class="text-xl font-extrabold tracking-tight text-white">Stox<span class="text-brand-400">V</span></span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-7 text-sm font-medium flex-1 justify-center">
+      <a href="#features" class="nav-link" data-i18n="navFeatures">פיצ׳רים</a>
+      <a href="#newsletter" class="nav-link" data-i18n="navUpdates">עדכונים</a>
+      <a href="#plans" class="nav-link" data-i18n="navPlans">מנויים</a>
+      <a href="/privacy" class="nav-link" data-i18n="navPrivacy">פרטיות</a>
+      <a href="/terms" class="nav-link" data-i18n="navTerms">תנאים</a>
+      <a href="mailto:support@stoxv.com" class="nav-link" data-i18n="navContact">צור קשר</a>
+    </nav>
+
+    <!-- Right cluster: lang switcher + CTA -->
+    <div class="flex items-center gap-3">
+
+      <!-- ── Language Switcher ── -->
+      <div class="relative" id="langSwitcherWrap">
+        <button id="langBtn"
+          class="flex items-center gap-1.5 text-gray-400 hover:text-white text-sm font-semibold transition-colors border border-white/10 hover:border-white/20 rounded-lg px-3 py-1.5"
+          aria-haspopup="listbox" aria-expanded="false">
+          <!-- Globe icon -->
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
+          </svg>
+          <span id="langLabel">עב</span>
+          <!-- Chevron -->
+          <svg class="w-3 h-3 flex-shrink-0 transition-transform" id="langChevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+
+        <!-- Dropdown -->
+        <div id="langMenu"
+          class="hidden absolute top-full mt-2 glass rounded-xl overflow-hidden shadow-2xl shadow-black/40 min-w-[160px] z-50 py-1"
+          role="listbox">
+          <button class="lang-option" data-lang="he" role="option"><span>🇮🇱</span><span>עברית</span></button>
+          <button class="lang-option" data-lang="en" role="option"><span>🇺🇸</span><span>English</span></button>
+          <button class="lang-option" data-lang="ar" role="option"><span>🇸🇦</span><span>العربية</span></button>
+          <button class="lang-option" data-lang="fr" role="option"><span>🇫🇷</span><span>Français</span></button>
+          <button class="lang-option" data-lang="es" role="option"><span>🇪🇸</span><span>Español</span></button>
+          <button class="lang-option" data-lang="ru" role="option"><span>🇷🇺</span><span>Русский</span></button>
+        </div>
+      </div>
+
+      <!-- Desktop CTA -->
+      <a href="#newsletter" class="hidden md:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors" data-i18n="navCta">הצטרף לרשימה</a>
+
+      <!-- Mobile hamburger -->
+      <button id="menuToggle" class="md:hidden text-gray-400 hover:text-white focus:outline-none" aria-label="תפריט">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
     </div>
   </div>
 
-  <hr class="section-divider" />
-
-  <!-- ── Features ── -->
-  <section id="features">
-    <div class="section-inner">
-      <div class="section-label">Why StoxV</div>
-      <h2 class="section-title">Everything your inventory needs</h2>
-      <p class="section-sub">From a single closet to a full business warehouse — StoxV grows with you.</p>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">📷</div>
-          <div class="feature-title">Barcode Scanner</div>
-          <div class="feature-desc">Add items in seconds. Scan any product barcode to auto-fill name, SKU, and details. Works with camera or a dedicated scanner.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📄</div>
-          <div class="feature-title">Document Vault</div>
-          <div class="feature-desc">Attach warranties, receipts, and invoices directly to items. Get automatic expiry reminders before guarantees run out.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">👥</div>
-          <div class="feature-title">Warehouse Sharing</div>
-          <div class="feature-desc">Invite family members or colleagues to your warehouse. Assign Editor or Viewer roles with full access control. One dataset, zero duplication.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">☁️</div>
-          <div class="feature-title">Photo &amp; Document Backup</div>
-          <div class="feature-desc">Item photos and vault documents are securely backed up to the cloud. Your data is always safe, even if you lose your device.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🏢</div>
-          <div class="feature-title">Business Ready</div>
-          <div class="feature-desc">Full SKU and supplier management, order reports, low-stock alerts, and CSV/Excel export. Built for real business workflows.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🌍</div>
-          <div class="feature-title">6 Languages</div>
-          <div class="feature-desc">Full UI support for Hebrew, English, French, Spanish, Arabic, and Russian — including complete right-to-left layout for Hebrew and Arabic.</div>
-        </div>
-      </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden border-t border-white/5 px-6 py-4 flex flex-col gap-4 text-sm font-medium">
+    <a href="#features"    class="nav-link" data-i18n="navFeatures"  onclick="closeMobileMenu()">פיצ׳רים</a>
+    <a href="#newsletter"  class="nav-link" data-i18n="navUpdates"   onclick="closeMobileMenu()">עדכונים</a>
+    <a href="#plans"       class="nav-link" data-i18n="navPlans"     onclick="closeMobileMenu()">מנויים</a>
+    <a href="/privacy"     class="nav-link" data-i18n="navPrivacy"   onclick="closeMobileMenu()">פרטיות</a>
+    <a href="/terms"       class="nav-link" data-i18n="navTerms"     onclick="closeMobileMenu()">תנאים</a>
+    <a href="mailto:support@stoxv.com" class="nav-link" data-i18n="navContact">צור קשר</a>
+    <!-- Mobile lang row -->
+    <div class="pt-2 border-t border-white/10 flex flex-wrap gap-2">
+      <button class="lang-option rounded-lg border border-white/10" data-lang="he">🇮🇱 עברית</button>
+      <button class="lang-option rounded-lg border border-white/10" data-lang="en">🇺🇸 English</button>
+      <button class="lang-option rounded-lg border border-white/10" data-lang="ar">🇸🇦 العربية</button>
+      <button class="lang-option rounded-lg border border-white/10" data-lang="fr">🇫🇷 Français</button>
+      <button class="lang-option rounded-lg border border-white/10" data-lang="es">🇪🇸 Español</button>
+      <button class="lang-option rounded-lg border border-white/10" data-lang="ru">🇷🇺 Русский</button>
     </div>
-  </section>
+  </div>
+</header>
 
-  <hr class="section-divider" />
 
-  <!-- ── Language strip ── -->
-  <div class="lang-strip">
-    <div class="lang-strip-inner">
-      <div class="lang-strip-text">
-        <h3>🌍 Built for global teams</h3>
-        <p>Switch languages instantly, even mid-session. RTL layout included.</p>
-      </div>
-      <div class="lang-flags">
-        <span class="lang-flag">🇮🇱 עברית</span>
-        <span class="lang-flag">🇺🇸 English</span>
-        <span class="lang-flag">🇫🇷 Français</span>
-        <span class="lang-flag">🇪🇸 Español</span>
-        <span class="lang-flag">🇸🇦 العربية</span>
-        <span class="lang-flag">🇷🇺 Русский</span>
+<!-- ══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 py-28 overflow-hidden">
+  <div class="orb orb-green  w-96 h-96 top-20 -right-20"></div>
+  <div class="orb orb-teal   w-72 h-72 bottom-10 left-0"></div>
+  <div class="orb orb-purple w-64 h-64 top-1/2 left-1/3"></div>
+  <div class="absolute inset-0 opacity-[0.025]" style="background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Cpath d=%22M0 40L40 0M-5 5L5-5M35 45L45 35%22 stroke=%22%23fff%22 stroke-width=%221%22/%3E%3C/svg%3E')"></div>
+
+  <div class="relative z-10 max-w-3xl mx-auto">
+    <span class="badge animate-fadeup" data-i18n="heroBadge">ניהול מלאי חכם · Coming Soon</span>
+
+    <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white animate-fadeup delay-1">
+      Stox<span class="text-brand-400">V</span><br />
+      <span class="text-gray-200"  data-i18n="heroLine1">ניהול מלאי חכם.</span><br />
+      <span class="text-brand-400" data-i18n="heroLine2">לעסקים, לבית ולמה שביניהם.</span>
+    </h1>
+
+    <p class="mt-6 text-lg sm:text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto animate-fadeup delay-2"
+       data-i18n-html="heroSubtitle">
+      מהמחסן העסקי ועד הכספת האישית –<br class="hidden sm:block" />
+      השליטה המלאה במלאי ובמסמכים שלך במקום אחד.<br class="hidden sm:block" />
+      פשוט, מהיר ומאובטח.
+    </p>
+
+    <!-- Store buttons -->
+    <div class="mt-10 flex flex-wrap justify-center gap-4 animate-fadeup delay-3">
+      <a href="#newsletter" class="store-btn">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        <div>
+          <span class="text-xs text-gray-400 block font-normal" data-i18n="storeDownloadOn">Download on the</span>
+          <span class="text-base font-bold">App Store</span>
+          <span class="coming" data-i18n="storeSoon">Coming Soon</span>
+        </div>
+      </a>
+      <a href="#newsletter" class="store-btn">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3.18 23.76c.35.2.76.22 1.14.07l11.37-6.57-2.5-2.5-9.01 9zM.48 1.4A1.84 1.84 0 000 2.67v18.66c0 .46.17.88.48 1.2l.07.06 10.46-10.46v-.24L.55 1.34l-.07.06zM21.8 10.27l-2.99-1.73-2.8 2.8 2.8 2.8 3-1.73c.86-.5.86-1.64-.01-2.14zM4.32.17L15.69 6.74l-2.5 2.5L4.18.73C4.57.56 5 .6 5.37.78L4.32.17z"/>
+        </svg>
+        <div>
+          <span class="text-xs text-gray-400 block font-normal" data-i18n="storeGetItOn">Get it on</span>
+          <span class="text-base font-bold">Google Play</span>
+          <span class="coming" data-i18n="storeSoon">Coming Soon</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- App mockup -->
+    <div class="mt-16 animate-fadeup delay-3">
+      <div class="glass rounded-3xl p-1 mx-auto max-w-sm shadow-2xl shadow-brand-900/30">
+        <div class="bg-surface rounded-[22px] p-6 flex flex-col items-center gap-4">
+          <img src="stoxv_icon.jpg" alt="StoxV" class="w-20 h-20 rounded-2xl shadow-lg" />
+          <div class="text-center">
+            <div class="text-white font-extrabold text-lg">StoxV</div>
+            <div class="text-gray-500 text-sm mt-1" data-i18n="mockSubtitle">ניהול מלאי · כספת מסמכים</div>
+          </div>
+          <div class="flex gap-2 mt-2 flex-wrap justify-center">
+            <span class="text-xs bg-brand-900/60 text-brand-400 border border-brand-800 rounded-full px-3 py-1" data-i18n="mockBusiness">📦 מחסן עסקי</span>
+            <span class="text-xs bg-brand-900/60 text-brand-400 border border-brand-800 rounded-full px-3 py-1" data-i18n="mockPrivate">🏠 מחסן פרטי</span>
+            <span class="text-xs bg-brand-900/60 text-brand-400 border border-brand-800 rounded-full px-3 py-1" data-i18n="mockVault">🔒 כספת</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- ── Plans ── -->
-  <section id="plans">
-    <div class="section-inner">
-      <div class="section-label">Pricing</div>
-      <h2 class="section-title">Start free. Grow at your pace.</h2>
-      <p class="section-sub">All plans include barcode scanning, document vault, and full 6-language support.</p>
-      <div class="plans-grid">
 
-        <div class="plan-card">
-          <div class="plan-emoji">🆓</div>
-          <div class="plan-name">Free</div>
-          <div class="plan-tagline">Perfect for getting started</div>
-          <div class="plan-price">$0 <span>/ forever</span></div>
-          <div class="plan-divider"></div>
-          <ul class="plan-features">
-            <li>50 private items</li>
-            <li>50 business items (preview)</li>
-            <li>10 vault documents</li>
-            <li>Barcode &amp; SKU scanning</li>
-            <li>No account required</li>
-          </ul>
-        </div>
+<!-- ══════════════════════════════════════════════
+     FEATURES
+═══════════════════════════════════════════════ -->
+<section id="features" class="py-24 px-6 relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="badge" data-i18n="featuresBadge">פיצ׳רים</span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-white" data-i18n="featuresTitle">כל מה שצריך, במקום אחד</h2>
+      <p class="mt-3 text-gray-400 max-w-xl mx-auto" data-i18n-html="featuresSub">פלטפורמה אחת שמכסה את כל צרכי ניהול המלאי שלך –<br class="hidden sm:block" />מהמחסן הגדול ועד המדף בבית.</p>
+    </div>
 
-        <div class="plan-card">
-          <div class="plan-emoji">👤</div>
-          <div class="plan-name">Personal</div>
-          <div class="plan-tagline">For individuals &amp; couples</div>
-          <div class="plan-price">— <span>See app for pricing</span></div>
-          <div class="plan-divider"></div>
-          <ul class="plan-features">
-            <li>300 private items</li>
-            <li>50 vault documents</li>
-            <li>☁️ Photo &amp; doc backup</li>
-            <li>Share with 1 person</li>
-          </ul>
-        </div>
-
-        <div class="plan-card">
-          <div class="plan-emoji">👨‍👩‍👧</div>
-          <div class="plan-name">Family</div>
-          <div class="plan-tagline">Ideal for households</div>
-          <div class="plan-price">— <span>See app for pricing</span></div>
-          <div class="plan-divider"></div>
-          <ul class="plan-features">
-            <li>1,500 private items</li>
-            <li>500 vault documents</li>
-            <li>🔔 Expiry alerts</li>
-            <li>Share with up to 5 people</li>
-          </ul>
-        </div>
-
-        <div class="plan-card featured">
-          <div class="plan-badge-featured">Most Popular</div>
-          <div class="plan-emoji">⭐</div>
-          <div class="plan-name">Premium</div>
-          <div class="plan-tagline">Unlimited power for teams</div>
-          <div class="plan-price">— <span>See app for pricing</span></div>
-          <div class="plan-divider"></div>
-          <ul class="plan-features">
-            <li>Unlimited items &amp; warehouses</li>
-            <li>Unlimited documents</li>
-            <li>Up to 10 team members</li>
-            <li>📊 Order reports &amp; restock emails</li>
-            <li>🤖 Smart AI (coming soon)</li>
-          </ul>
-        </div>
-
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="feature-card glass rounded-2xl p-7">
+        <div class="w-12 h-12 bg-brand-900/60 rounded-xl flex items-center justify-center text-2xl mb-5">🏢</div>
+        <h3 class="text-lg font-bold text-white mb-2" data-i18n="f1Title">מחסן עסקי</h3>
+        <p  class="text-gray-400 text-sm leading-relaxed" data-i18n="f1Desc">ניהול צוות עם הרשאות, SKU וספקים, דוחות הזמנות, התראות מלאי נמוך, ייצוא Excel — ושליחת הזמנות לספקים ישירות בוואטסאפ.</p>
+      </div>
+      <div class="feature-card glass rounded-2xl p-7">
+        <div class="w-12 h-12 bg-brand-900/60 rounded-xl flex items-center justify-center text-2xl mb-5">🔒</div>
+        <h3 class="text-lg font-bold text-white mb-2" data-i18n="f2Title">הכספת המאובטחת</h3>
+        <p  class="text-gray-400 text-sm leading-relaxed" data-i18n="f2Desc">שמירת אחריות, חשבוניות ומסמכים אישיים עם הגנה ביומטרית. קבל התראות לפני שתוקף מסמך פג — ושתף בקישור מאובטח.</p>
+      </div>
+      <div class="feature-card glass rounded-2xl p-7">
+        <div class="w-12 h-12 bg-brand-900/60 rounded-xl flex items-center justify-center text-2xl mb-5">📷</div>
+        <h3 class="text-lg font-bold text-white mb-2" data-i18n="f3Title">סריקת ברקוד</h3>
+        <p  class="text-gray-400 text-sm leading-relaxed" data-i18n="f3Desc">הוסף פריטים בשניות עם סריקת מצלמה — שם, SKU ותמונה מתמלאים אוטומטית. ייבא מאות פריטים בבת אחת דרך CSV.</p>
+      </div>
+      <div class="feature-card glass rounded-2xl p-7">
+        <div class="w-12 h-12 bg-brand-900/60 rounded-xl flex items-center justify-center text-2xl mb-5">☁️</div>
+        <h3 class="text-lg font-bold text-white mb-2" data-i18n="f4Title">גיבוי תמונות ומסמכים</h3>
+        <p  class="text-gray-400 text-sm leading-relaxed" data-i18n="f4Desc">תמונות פריטים וקבצי הכספת מגובים לענן בצורה מאובטחת. המידע שלך בטוח גם אם תאבד את הטלפון.</p>
+      </div>
+      <div class="feature-card glass rounded-2xl p-7">
+        <div class="w-12 h-12 bg-brand-900/60 rounded-xl flex items-center justify-center text-2xl mb-5">📦</div>
+        <h3 class="text-lg font-bold text-white mb-2" data-i18n="f5Title">שליטה מלאה במלאי</h3>
+        <p  class="text-gray-400 text-sm leading-relaxed" data-i18n="f5Desc">ספירת מלאי (Stocktake) עם דוח פערים, יומן פעילות מלא, מעקב מצב פריט וסינון מלאי ישן — לא תפספס כלום.</p>
+      </div>
+      <div class="feature-card glass rounded-2xl p-7">
+        <div class="w-12 h-12 bg-brand-900/60 rounded-xl flex items-center justify-center text-2xl mb-5">🌍</div>
+        <h3 class="text-lg font-bold text-white mb-2" data-i18n="f6Title">ריבוי שפות</h3>
+        <p  class="text-gray-400 text-sm leading-relaxed" data-i18n="f6Desc">ממשק מלא בעברית, אנגלית, ערבית, צרפתית, ספרדית ורוסית – כולל תמיכה מלאה ב-RTL.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <hr class="section-divider" />
 
-  <!-- ── CTA ── -->
-  <section>
-    <div class="section-inner">
-      <div class="cta-banner">
-        <h2>Ready to take control of your inventory?</h2>
-        <p>Join thousands of users managing their stock smarter with StoxV. Free to download, free to start.</p>
-        <div class="hero-btns">
-          <a class="btn-primary" href="https://play.google.com/store" target="_blank" rel="noopener">▶ Google Play</a>
-          <a class="btn-secondary" href="https://apps.apple.com" target="_blank" rel="noopener"> App Store</a>
-        </div>
-      </div>
+<!-- ══════════════════════════════════════════════
+     STATS
+═══════════════════════════════════════════════ -->
+<section class="py-16 px-6 border-y border-white/5">
+  <div class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
+    <div><div class="text-4xl font-extrabold text-brand-400">6+</div><div class="text-gray-500 text-sm mt-1" data-i18n="stat1">שפות נתמכות</div></div>
+    <div><div class="text-4xl font-extrabold text-brand-400">∞</div><div class="text-gray-500 text-sm mt-1"  data-i18n="stat2">פריטי מלאי בפרמיום</div></div>
+    <div><div class="text-4xl font-extrabold text-brand-400">10</div><div class="text-gray-500 text-sm mt-1" data-i18n="stat3">חברי צוות למחסן עסקי</div></div>
+    <div><div class="text-4xl font-extrabold text-brand-400">100%</div><div class="text-gray-500 text-sm mt-1" data-i18n="stat4">מוגן ביומטרית</div></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PLANS
+═══════════════════════════════════════════════ -->
+<section id="plans" class="py-24 px-6 relative">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="badge" data-i18n="plansBadge">מנויים</span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-white" data-i18n="plansTitle">בחר את המסלול שמתאים לך</h2>
+      <p class="mt-3 text-gray-400" data-i18n="plansSub">כל המסלולים כוללים סריקת ברקוד, כספת מסמכים ותמיכה ב-6 שפות.</p>
     </div>
-  </section>
 
-  <!-- ── Footer ── -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">Stox<span>V</span></div>
-      <div class="footer-links">
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms of Service</a>
-        <a href="mailto:hello@stoxv.com">Contact</a>
-        <a href="mailto:hello@stoxv.com?subject=Business%20Team%20Waitlist">Business Team Waitlist</a>
-      </div>
-      <div class="footer-copy">&copy; 2026 StoxV</div>
+    <!-- Plan comparison table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-separate border-spacing-0">
+        <thead>
+          <tr>
+            <th class="text-start text-gray-500 font-medium py-3 px-4 w-2/5"></th>
+            <th class="text-center py-3 px-4">
+              <div class="text-white font-bold text-base" data-i18n="planFree">חינמי</div>
+              <div class="text-brand-400 font-extrabold text-xl mt-1">$0</div>
+            </th>
+            <th class="text-center py-3 px-4">
+              <div class="text-white font-bold text-base" data-i18n="planPersonal">אישי</div>
+              <div class="text-gray-400 text-xs mt-1" data-i18n="planSeeApp">מחיר באפליקציה</div>
+            </th>
+            <th class="text-center py-3 px-4">
+              <div class="text-white font-bold text-base" data-i18n="planFamily">משפחה</div>
+              <div class="text-gray-400 text-xs mt-1" data-i18n="planSeeApp">מחיר באפליקציה</div>
+            </th>
+            <th class="text-center py-3 px-4 relative">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-xs font-bold px-3 py-0.5 rounded-full whitespace-nowrap" data-i18n="planPopular">הכי פופולרי</div>
+              <div class="text-brand-400 font-bold text-base" data-i18n="planPremium">פרמיום</div>
+              <div class="text-gray-400 text-xs mt-1" data-i18n="planSeeApp">מחיר באפליקציה</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Private items -->
+          <tr class="border-t border-white/5">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowPrivateItems">פריטים פרטיים</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+          </tr>
+          <!-- Business items -->
+          <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowBizItems">פריטים עסקיים</td>
+            <td class="text-center py-3 px-4 text-gray-500" data-i18n="val50Preview">50 (תצוגה)</td>
+            <td class="text-center py-3 px-4 text-gray-500" data-i18n="val50Preview">50 (תצוגה)</td>
+            <td class="text-center py-3 px-4 text-gray-500" data-i18n="val50Preview">50 (תצוגה)</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+          </tr>
+          <!-- Vault docs -->
+          <tr class="border-t border-white/5">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowDocs">מסמכי כספת</td>
+            <td class="text-center py-3 px-4 text-white">10</td>
+            <td class="text-center py-3 px-4 text-white">50</td>
+            <td class="text-center py-3 px-4 text-white">500</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+          </tr>
+          <!-- Shared users -->
+          <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowMembers">שיתוף מחסן</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="val1Person">1 משתמש</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="val5People">עד 5</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="val10People">עד 10</td>
+          </tr>
+          <!-- Photo & doc backup -->
+          <tr class="border-t border-white/5">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowBackup">גיבוי תמונות ומסמכים</td>
+            <td class="text-center py-3 px-4 text-gray-600">—</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+          </tr>
+          <!-- Business features -->
+          <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowBizFeatures">ניהול מחסן עסקי</td>
+            <td class="text-center py-3 px-4 text-gray-500" data-i18n="valPreview">תצוגה</td>
+            <td class="text-center py-3 px-4 text-gray-500" data-i18n="valPreview">תצוגה</td>
+            <td class="text-center py-3 px-4 text-gray-500" data-i18n="valPreview">תצוגה</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+          </tr>
+          <!-- Order reports -->
+          <tr class="border-t border-white/5">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowOrders">דוחות הזמנות + מייל לספקים</td>
+            <td class="text-center py-3 px-4 text-gray-600">—</td>
+            <td class="text-center py-3 px-4 text-gray-600">—</td>
+            <td class="text-center py-3 px-4 text-gray-600">—</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+          </tr>
+          <!-- CSV export -->
+          <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowCsv">ייצוא / ייבוא CSV</td>
+            <td class="text-center py-3 px-4 text-gray-600">—</td>
+            <td class="text-center py-3 px-4 text-gray-600">—</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+          </tr>
+          <!-- CTA row -->
+          <tr class="border-t border-white/5">
+            <td class="py-4 px-4"></td>
+            <td class="text-center py-4 px-4"><a href="#newsletter" class="inline-block border border-white/20 text-gray-300 text-xs font-semibold px-4 py-2 rounded-lg hover:border-brand-400 transition-colors" data-i18n="ctaFree">התחל בחינם</a></td>
+            <td class="text-center py-4 px-4"><a href="#newsletter" class="inline-block border border-white/20 text-gray-300 text-xs font-semibold px-4 py-2 rounded-lg hover:border-brand-400 transition-colors" data-i18n="ctaDownload">הורד את האפליקציה</a></td>
+            <td class="text-center py-4 px-4"><a href="#newsletter" class="inline-block border border-white/20 text-gray-300 text-xs font-semibold px-4 py-2 rounded-lg hover:border-brand-400 transition-colors" data-i18n="ctaDownload">הורד את האפליקציה</a></td>
+            <td class="text-center py-4 px-4"><a href="#newsletter" class="inline-block bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors" data-i18n="ctaDownload">הורד את האפליקציה</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </footer>
+    <p class="text-center text-xs text-gray-600 mt-6" data-i18n="plansNote">💡 המחירים מוצגים ב-Google Play וב-App Store. כל המסלולים כוללים ניסיון חינמי.</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     NEWSLETTER
+═══════════════════════════════════════════════ -->
+<section id="newsletter" class="py-24 px-6 relative overflow-hidden">
+  <div class="orb orb-green w-80 h-80 -bottom-20 -left-20 opacity-10"></div>
+  <div class="max-w-xl mx-auto text-center relative z-10">
+    <span class="badge" data-i18n="newsletterBadge">עדכונים</span>
+    <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-white" data-i18n="newsletterTitle">היה הראשון לדעת</h2>
+    <p class="mt-3 text-gray-400 leading-relaxed" data-i18n-html="newsletterSub">כשאנחנו עולים לאוויר, תרצה להיות שם.<br />הרשם לעדכונים וקבל גישה מוקדמת.</p>
+
+    <form id="newsletterForm" class="mt-10 flex flex-col sm:flex-row gap-3" onsubmit="handleSubmit(event)">
+      <input type="email" id="emailInput" data-i18n-placeholder="emailPlaceholder"
+             placeholder="כתובת המייל שלך..." class="flex-1" required />
+      <button type="submit"
+        class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-6 py-3 rounded-xl transition-colors whitespace-nowrap"
+        data-i18n="newsletterBtn">הצטרף</button>
+    </form>
+    <p id="formMsg" class="mt-4 text-sm text-brand-400 hidden" data-i18n="newsletterSuccess">✅ נרשמת בהצלחה! נעדכן אותך ראשון.</p>
+    <p class="mt-4 text-xs text-gray-600" data-i18n="newsletterNote">אנחנו לא שולחים ספאם. בטוח. מאובטח.</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="border-t border-white/5 py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-gray-500">
+    <div class="flex items-center gap-3">
+      <img src="stoxv_icon.jpg" alt="StoxV" class="w-7 h-7 rounded-lg object-cover opacity-70" />
+      <span>© 2026 Shlez. All rights reserved. · <a href="https://stoxv.com" class="hover:text-gray-300 transition-colors">stoxv.com</a></span>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="/privacy"  class="hover:text-gray-300 transition-colors" data-i18n="footerPrivacy">מדיניות פרטיות</a>
+      <a href="/terms"   class="hover:text-gray-300 transition-colors" data-i18n="footerTerms">תנאי שימוש</a>
+      <a href="/support.html" class="hover:text-gray-300 transition-colors" data-i18n="footerSupport">תמיכה</a>
+      <a href="mailto:support@stoxv.com" class="hover:text-gray-300 transition-colors" data-i18n="footerContact">צור קשר</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════
+     SCRIPTS — i18n + UI
+═══════════════════════════════════════════════ -->
+<script>
+// ─────────────────────────────────────────────
+// 1. Language metadata
+// ─────────────────────────────────────────────
+const LANG_META = {
+  he: { label: 'עב', name: 'עברית',    flag: '🇮🇱', rtl: true  },
+  en: { label: 'EN', name: 'English',  flag: '🇺🇸', rtl: false },
+  ar: { label: 'ع',  name: 'العربية', flag: '🇸🇦', rtl: true  },
+  fr: { label: 'FR', name: 'Français', flag: '🇫🇷', rtl: false },
+  es: { label: 'ES', name: 'Español',  flag: '🇪🇸', rtl: false },
+  ru: { label: 'RU', name: 'Русский',  flag: '🇷🇺', rtl: false },
+};
+
+// ─────────────────────────────────────────────
+// 2. Translations
+// ─────────────────────────────────────────────
+const i18n = {
+
+  // ── עברית ────────────────────────────────
+  he: {
+    navFeatures: 'פיצ׳רים', navUpdates: 'עדכונים', navPlans: 'מנויים', navPrivacy: 'פרטיות', navTerms: 'תנאים', navContact: 'צור קשר', navCta: 'הצטרף לרשימה',
+    heroBadge:  'ניהול מלאי חכם · Coming Soon',
+    heroLine1:  'ניהול מלאי חכם.',
+    heroLine2:  'לעסקים, לבית ולמה שביניהם.',
+    heroSubtitle: 'מהמחסן העסקי ועד הכספת האישית –<br class="hidden sm:block" />השליטה המלאה במלאי ובמסמכים שלך במקום אחד.<br class="hidden sm:block" />פשוט, מהיר ומאובטח.',
+    storeDownloadOn: 'Download on the', storeGetItOn: 'Get it on', storeSoon: 'Coming Soon',
+    mockSubtitle: 'ניהול מלאי · כספת מסמכים', mockBusiness: '📦 מחסן עסקי', mockPrivate: '🏠 מחסן פרטי', mockVault: '🔒 כספת',
+    featuresBadge: 'פיצ׳רים', featuresTitle: 'כל מה שצריך, במקום אחד',
+    featuresSub: 'פלטפורמה אחת שמכסה את כל צרכי ניהול המלאי שלך –<br class="hidden sm:block" />מהמחסן הגדול ועד המדף בבית.',
+    f1Title: 'מחסן עסקי',           f1Desc: 'ניהול צוות עם הרשאות, SKU וספקים, דוחות הזמנות, התראות מלאי נמוך, ייצוא Excel — ושליחת הזמנות לספקים ישירות בוואטסאפ.',
+    f2Title: 'הכספת המאובטחת',     f2Desc: 'שמירת אחריות, חשבוניות ומסמכים אישיים עם הגנה ביומטרית. קבל התראות לפני שתוקף מסמך פג — ושתף בקישור מאובטח.',
+    f3Title: 'סריקת ברקוד',         f3Desc: 'הוסף פריטים בשניות עם סריקת מצלמה — שם, SKU ותמונה מתמלאים אוטומטית. ייבא מאות פריטים בבת אחת דרך CSV.',
+    f4Title: 'גיבוי תמונות ומסמכים', f4Desc: 'תמונות פריטים וקבצי הכספת מגובים לענן בצורה מאובטחת. המידע שלך בטוח גם אם תאבד את הטלפון.',
+    f5Title: 'שליטה מלאה במלאי',    f5Desc: 'ספירת מלאי (Stocktake) עם דוח פערים, יומן פעילות מלא, מעקב מצב פריט וסינון מלאי ישן — לא תפספס כלום.',
+    f6Title: 'ריבוי שפות',           f6Desc: 'ממשק מלא בעברית, אנגלית, ערבית, צרפתית, ספרדית ורוסית – כולל תמיכה מלאה ב-RTL.',
+    stat1: 'שפות נתמכות', stat2: 'פריטי מלאי בפרמיום', stat3: 'חברי צוות למחסן עסקי', stat4: 'מוגן ביומטרית',
+    newsletterBadge: 'עדכונים', newsletterTitle: 'היה הראשון לדעת',
+    newsletterSub: 'כשאנחנו עולים לאוויר, תרצה להיות שם.<br />הרשם לעדכונים וקבל גישה מוקדמת.',
+    emailPlaceholder: 'כתובת המייל שלך...', newsletterBtn: 'הצטרף',
+    newsletterSuccess: '✅ נרשמת בהצלחה! נעדכן אותך ראשון.', newsletterNote: 'אנחנו לא שולחים ספאם. בטוח. מאובטח.',
+    footerPrivacy: 'מדיניות פרטיות', footerTerms: 'תנאי שימוש', footerSupport: 'תמיכה', footerContact: 'צור קשר',
+    plansBadge: 'מנויים', plansTitle: 'בחר את המסלול שמתאים לך', plansSub: 'כל המסלולים כוללים סריקת ברקוד, כספת מסמכים ותמיכה ב-6 שפות.',
+    planFree: 'חינמי', planPersonal: 'אישי', planFamily: 'משפחה', planPremium: 'פרמיום', planPopular: 'הכי פופולרי', planSeeApp: 'מחיר באפליקציה',
+    rowPrivateItems: 'פריטים פרטיים', rowBizItems: 'פריטים עסקיים', rowDocs: 'מסמכי כספת', rowMembers: 'שיתוף מחסן', rowBackup: 'גיבוי תמונות ומסמכים', rowBizFeatures: 'ניהול מחסן עסקי', rowOrders: 'דוחות הזמנות + מייל לספקים', rowCsv: 'ייצוא / ייבוא CSV',
+    valUnlimited: 'ללא הגבלה', val50Preview: '50 (תצוגה)', val1Person: 'משתמש 1', val5People: 'עד 5', val10People: 'עד 10', valPreview: 'תצוגה',
+    ctaFree: 'התחל בחינם', ctaDownload: 'הורד את האפליקציה',
+    plansNote: '💡 המחירים מוצגים ב-Google Play וב-App Store. כל המסלולים כוללים ניסיון חינמי.',
+  },
+
+  // ── English ───────────────────────────────
+  en: {
+    navFeatures: 'Features', navUpdates: 'Updates', navPlans: 'Plans', navPrivacy: 'Privacy', navTerms: 'Terms', navContact: 'Contact', navCta: 'Join the list →',
+    heroBadge: 'Smart Inventory Management · Coming Soon',
+    heroLine1: 'Smart Inventory Management.',
+    heroLine2: 'For Business, Home & Everything Between.',
+    heroSubtitle: 'From the business warehouse to the personal vault –<br class="hidden sm:block" />complete control over your inventory and documents in one place.<br class="hidden sm:block" />Simple, fast and secure.',
+    storeDownloadOn: 'Download on the', storeGetItOn: 'Get it on', storeSoon: 'Coming Soon',
+    mockSubtitle: 'Inventory Management · Document Vault', mockBusiness: '📦 Business Warehouse', mockPrivate: '🏠 Private Warehouse', mockVault: '🔒 Vault',
+    featuresBadge: 'Features', featuresTitle: 'Everything You Need, In One Place',
+    featuresSub: 'One platform covering all your inventory management needs –<br class="hidden sm:block" />from the large warehouse to the shelf at home.',
+    f1Title: 'Business Warehouse',    f1Desc: 'Team roles, SKU & supplier management, restock order reports, low-stock alerts, Excel export — and send purchase orders to suppliers straight from WhatsApp.',
+    f2Title: 'Secure Vault',          f2Desc: 'Store warranties, invoices and sensitive documents with biometric lock. Get expiry reminders before guarantees run out — and share via secure link.',
+    f3Title: 'Barcode Scanner',       f3Desc: 'Add items in seconds with camera scan — name, SKU and photo fill in automatically. Bulk-import hundreds of items at once via CSV.',
+    f4Title: 'Photo & Doc Backup',    f4Desc: 'Item photos and vault files are securely backed up to the cloud. Your data is safe even if you lose your phone.',
+    f5Title: 'Full Inventory Control', f5Desc: 'Stocktake with gap report, full activity log, item condition tracking and dead-stock filter — nothing slips through.',
+    f6Title: 'Multi-Language',         f6Desc: 'Full UI in Hebrew, English, Arabic, French, Spanish and Russian – including full RTL support.',
+    stat1: 'Supported Languages', stat2: 'Items in Premium', stat3: 'Team Members per Warehouse', stat4: 'Biometrically Protected',
+    newsletterBadge: 'Updates', newsletterTitle: 'Be the First to Know',
+    newsletterSub: 'When we launch, you\'ll want to be there.<br />Sign up for updates and get early access.',
+    emailPlaceholder: 'Your email address...', newsletterBtn: 'Join →',
+    newsletterSuccess: '✅ Subscribed! We\'ll update you first.', newsletterNote: 'We don\'t send spam. Safe. Secure.',
+    footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Service', footerSupport: 'Support', footerContact: 'Contact',
+    plansBadge: 'Pricing', plansTitle: 'Choose the plan that fits you', plansSub: 'All plans include barcode scanning, document vault, and full 6-language support.',
+    planFree: 'Free', planPersonal: 'Personal', planFamily: 'Family', planPremium: 'Premium', planPopular: 'Most Popular', planSeeApp: 'See app for pricing',
+    rowPrivateItems: 'Private items', rowBizItems: 'Business items', rowDocs: 'Vault documents', rowMembers: 'Warehouse sharing', rowBackup: 'Photo & doc backup', rowBizFeatures: 'Business warehouse', rowOrders: 'Order reports + supplier email', rowCsv: 'CSV export / import',
+    valUnlimited: 'Unlimited', val50Preview: '50 (preview)', val1Person: '1 user', val5People: 'up to 5', val10People: 'up to 10', valPreview: 'Preview',
+    ctaFree: 'Start free', ctaDownload: 'Download app',
+    plansNote: '💡 Prices shown on Google Play and App Store. All paid plans include a free trial.',
+  },
+
+  // ── العربية ──────────────────────────────
+  ar: {
+    navFeatures: 'الميزات', navUpdates: 'التحديثات', navPlans: 'الأسعار', navPrivacy: 'الخصوصية', navTerms: 'الشروط', navContact: 'اتصل بنا', navCta: 'انضم للقائمة',
+    heroBadge: 'إدارة المخزون الذكية · قريباً',
+    heroLine1: 'إدارة المخزون الذكية.',
+    heroLine2: 'للأعمال والمنزل وكل ما بينهما.',
+    heroSubtitle: 'من مستودع الأعمال إلى الخزنة الشخصية –<br />التحكم الكامل في مخزونك ومستنداتك في مكان واحد.<br />بسيط، سريع وآمن.',
+    storeDownloadOn: 'Download on the', storeGetItOn: 'Get it on', storeSoon: 'قريباً',
+    mockSubtitle: 'إدارة المخزون · خزنة المستندات', mockBusiness: '📦 مستودع أعمال', mockPrivate: '🏠 مستودع خاص', mockVault: '🔒 الخزنة',
+    featuresBadge: 'الميزات', featuresTitle: 'كل ما تحتاجه، في مكان واحد',
+    featuresSub: 'منصة واحدة تغطي جميع احتياجاتك لإدارة المخزون –<br />من المستودع الكبير إلى الرف في المنزل.',
+    f1Title: 'مستودع الأعمال',   f1Desc: 'أدوار الفريق، إدارة SKU والموردين، تقارير الطلبات، تنبيهات نقص المخزون، تصدير Excel — وإرسال طلبات الشراء للموردين عبر واتساب.',
+    f2Title: 'الخزنة الآمنة',    f2Desc: 'احفظ الضمانات والفواتير والمستندات الشخصية بحماية بيومترية. احصل على تذكيرات انتهاء الصلاحية — وشارك عبر رابط آمن.',
+    f3Title: 'ماسح الباركود',    f3Desc: 'أضف عناصر في ثوانٍ بالمسح بالكاميرا — الاسم وSKU والصورة تُملأ تلقائياً. استورد مئات العناصر دفعةً واحدة عبر CSV.',
+    f4Title: 'نسخ الصور والمستندات', f4Desc: 'صور العناصر وملفات الخزنة مدعومة بأمان على السحابة. بياناتك آمنة حتى لو فقدت هاتفك.',
+    f5Title: 'تحكم كامل بالمخزون', f5Desc: 'جرد المخزون مع تقرير الفجوات، سجل نشاط كامل، تتبع حالة العنصر وفلتر المخزون الراكد — لن يفوتك شيء.',
+    f6Title: 'تعدد اللغات',       f6Desc: 'واجهة كاملة بالعبرية والإنجليزية والعربية والفرنسية والإسبانية والروسية – بما في ذلك دعم RTL الكامل.',
+    stat1: 'لغات مدعومة', stat2: 'عناصر في الباقة المدفوعة', stat3: 'أعضاء الفريق لكل مستودع', stat4: 'محمي بيومترياً',
+    newsletterBadge: 'التحديثات', newsletterTitle: 'كن أول من يعلم',
+    newsletterSub: 'عندما نطلق، ستريد أن تكون هناك.<br />اشترك للحصول على التحديثات والوصول المبكر.',
+    emailPlaceholder: 'عنوان بريدك الإلكتروني...', newsletterBtn: 'انضم',
+    newsletterSuccess: '✅ تم الاشتراك! سنخبرك أولاً.', newsletterNote: 'لا نرسل بريداً عشوائياً. آمن ومضمون.',
+    footerPrivacy: 'سياسة الخصوصية', footerTerms: 'شروط الخدمة', footerSupport: 'الدعم', footerContact: 'اتصل بنا',
+    plansBadge: 'الأسعار', plansTitle: 'اختر الخطة المناسبة لك', plansSub: 'تشمل جميع الخطط مسح الباركود وخزنة المستندات ودعم 6 لغات.',
+    planFree: 'مجاني', planPersonal: 'شخصي', planFamily: 'عائلي', planPremium: 'بريميوم', planPopular: 'الأكثر شعبية', planSeeApp: 'السعر في التطبيق',
+    rowPrivateItems: 'عناصر خاصة', rowBizItems: 'عناصر الأعمال', rowDocs: 'مستندات الخزنة', rowMembers: 'مشاركة المستودع', rowBackup: 'نسخ الصور والمستندات', rowBizFeatures: 'مستودع الأعمال', rowOrders: 'تقارير الطلبات + بريد الموردين', rowCsv: 'تصدير / استيراد CSV',
+    valUnlimited: 'غير محدود', val50Preview: '50 (معاينة)', val1Person: 'مستخدم 1', val5People: 'حتى 5', val10People: 'حتى 10', valPreview: 'معاينة',
+    ctaFree: 'ابدأ مجاناً', ctaDownload: 'تنزيل التطبيق',
+    plansNote: '💡 الأسعار معروضة على Google Play وApp Store. تشمل جميع الخطط المدفوعة تجربة مجانية.',
+  },
+
+  // ── Français ──────────────────────────────
+  fr: {
+    navFeatures: 'Fonctionnalités', navUpdates: 'Mises à jour', navPlans: 'Tarifs', navPrivacy: 'Confidentialité', navTerms: 'CGU', navContact: 'Contact', navCta: 'Rejoindre la liste →',
+    heroBadge: 'Gestion d\'inventaire intelligente · Bientôt',
+    heroLine1: 'Gestion d\'inventaire intelligente.',
+    heroLine2: 'Pour les entreprises, la maison et tout ce qui se trouve entre les deux.',
+    heroSubtitle: 'De l\'entrepôt professionnel au coffre-fort personnel –<br class="hidden sm:block" />un contrôle total sur votre inventaire et vos documents en un seul endroit.<br class="hidden sm:block" />Simple, rapide et sécurisé.',
+    storeDownloadOn: 'Télécharger sur', storeGetItOn: 'Disponible sur', storeSoon: 'Bientôt',
+    mockSubtitle: 'Gestion d\'inventaire · Coffre-fort', mockBusiness: '📦 Entrepôt pro', mockPrivate: '🏠 Entrepôt privé', mockVault: '🔒 Coffre-fort',
+    featuresBadge: 'Fonctionnalités', featuresTitle: 'Tout ce dont vous avez besoin, en un seul endroit',
+    featuresSub: 'Une seule plateforme qui couvre tous vos besoins –<br class="hidden sm:block" />du grand entrepôt à l\'étagère à la maison.',
+    f1Title: 'Entrepôt Pro',           f1Desc: 'Rôles d\'équipe, gestion SKU & fournisseurs, rapports de commande, alertes stock bas, export Excel — envoyez les bons de commande via WhatsApp.',
+    f2Title: 'Coffre-Fort Sécurisé',   f2Desc: 'Stockez garanties, factures et documents sensibles avec verrou biométrique. Recevez des rappels d\'expiration — et partagez via lien sécurisé.',
+    f3Title: 'Scanner de Code-Barres', f3Desc: 'Ajoutez des articles en secondes avec la caméra — nom, SKU et photo remplis automatiquement. Importez des centaines d\'articles via CSV.',
+    f4Title: 'Sauvegarde Photos & Docs', f4Desc: 'Photos d\'articles et fichiers du coffre sauvegardés en toute sécurité. Vos données sont protégées même si vous perdez votre téléphone.',
+    f5Title: 'Contrôle d\'Inventaire', f5Desc: 'Inventaire avec rapport d\'écart, journal d\'activité complet, suivi de l\'état des articles et filtre de stock mort — rien n\'échappe.',
+    f6Title: 'Multilingue',            f6Desc: 'Interface complète en hébreu, anglais, arabe, français, espagnol et russe – avec support RTL complet.',
+    stat1: 'Langues supportées', stat2: 'Articles en Premium', stat3: 'Membres d\'équipe par entrepôt', stat4: 'Protégé biométriquement',
+    newsletterBadge: 'Mises à jour', newsletterTitle: 'Soyez le Premier à Savoir',
+    newsletterSub: 'Quand nous lançons, vous voudrez être là.<br />Inscrivez-vous pour les mises à jour et l\'accès anticipé.',
+    emailPlaceholder: 'Votre adresse email...', newsletterBtn: 'Rejoindre →',
+    newsletterSuccess: '✅ Inscrit ! Nous vous informerons en premier.', newsletterNote: 'Nous n\'envoyons pas de spam. Sûr. Sécurisé.',
+    footerPrivacy: 'Politique de confidentialité', footerTerms: 'Conditions d\'utilisation', footerSupport: 'Assistance', footerContact: 'Contact',
+    plansBadge: 'Tarifs', plansTitle: 'Choisissez le plan qui vous convient', plansSub: 'Tous les plans incluent le scan de codes-barres, le coffre-fort et le support 6 langues.',
+    planFree: 'Gratuit', planPersonal: 'Personnel', planFamily: 'Famille', planPremium: 'Premium', planPopular: 'Le plus populaire', planSeeApp: 'Prix dans l\'app',
+    rowPrivateItems: 'Articles privés', rowBizItems: 'Articles pro', rowDocs: 'Documents coffre', rowMembers: 'Partage d\'entrepôt', rowBackup: 'Sauvegarde photos & docs', rowBizFeatures: 'Entrepôt professionnel', rowOrders: 'Rapports de commande + email fournisseur', rowCsv: 'Export / import CSV',
+    valUnlimited: 'Illimité', val50Preview: '50 (aperçu)', val1Person: '1 utilisateur', val5People: 'jusqu\'à 5', val10People: 'jusqu\'à 10', valPreview: 'Aperçu',
+    ctaFree: 'Commencer gratuitement', ctaDownload: 'Télécharger l\'app',
+    plansNote: '💡 Prix affichés sur Google Play et App Store. Tous les plans payants incluent un essai gratuit.',
+  },
+
+  // ── Español ──────────────────────────────
+  es: {
+    navFeatures: 'Características', navUpdates: 'Actualizaciones', navPlans: 'Precios', navPrivacy: 'Privacidad', navTerms: 'Términos', navContact: 'Contacto', navCta: 'Unirse a la lista →',
+    heroBadge: 'Gestión de inventario inteligente · Próximamente',
+    heroLine1: 'Gestión de inventario inteligente.',
+    heroLine2: 'Para empresas, hogar y todo lo que hay entre medias.',
+    heroSubtitle: 'Del almacén empresarial al baúl personal –<br class="hidden sm:block" />control total de tu inventario y documentos en un solo lugar.<br class="hidden sm:block" />Simple, rápido y seguro.',
+    storeDownloadOn: 'Descargar en', storeGetItOn: 'Disponible en', storeSoon: 'Próximamente',
+    mockSubtitle: 'Gestión de inventario · Baúl de documentos', mockBusiness: '📦 Almacén empresarial', mockPrivate: '🏠 Almacén privado', mockVault: '🔒 Baúl',
+    featuresBadge: 'Características', featuresTitle: 'Todo lo que necesitas, en un solo lugar',
+    featuresSub: 'Una plataforma que cubre todas tus necesidades –<br class="hidden sm:block" />desde el gran almacén hasta el estante en casa.',
+    f1Title: 'Almacén Empresarial',          f1Desc: 'Roles de equipo, gestión de SKU y proveedores, informes de pedidos, alertas de stock bajo, exportación Excel — y pedidos a proveedores por WhatsApp.',
+    f2Title: 'Caja Fuerte Segura',           f2Desc: 'Guarda garantías, facturas y documentos sensibles con bloqueo biométrico. Recibe recordatorios de vencimiento — y comparte con enlace seguro.',
+    f3Title: 'Escáner de Código de Barras',  f3Desc: 'Agrega artículos en segundos escaneando — nombre, SKU y foto se rellenan solos. Importa cientos de artículos a la vez con CSV.',
+    f4Title: 'Copia de Fotos y Docs',        f4Desc: 'Las fotos de artículos y archivos del baúl se guardan en la nube de forma segura. Tus datos están seguros aunque pierdas el teléfono.',
+    f5Title: 'Control de Inventario',        f5Desc: 'Recuento de inventario con informe de diferencias, registro de actividad completo, estado de artículos y filtro de stock muerto — sin sorpresas.',
+    f6Title: 'Multiidioma',                  f6Desc: 'Interfaz completa en hebreo, inglés, árabe, francés, español y ruso – incluye soporte RTL completo.',
+    stat1: 'Idiomas soportados', stat2: 'Artículos en Premium', stat3: 'Miembros del equipo por almacén', stat4: 'Protegido biométricamente',
+    newsletterBadge: 'Actualizaciones', newsletterTitle: 'Sé el Primero en Saberlo',
+    newsletterSub: 'Cuando lancemos, querrás estar ahí.<br />Regístrate para actualizaciones y acceso anticipado.',
+    emailPlaceholder: 'Tu dirección de email...', newsletterBtn: 'Unirse →',
+    newsletterSuccess: '✅ ¡Suscrito! Te informaremos primero.', newsletterNote: 'No enviamos spam. Seguro y protegido.',
+    footerPrivacy: 'Política de privacidad', footerTerms: 'Términos de servicio', footerSupport: 'Soporte', footerContact: 'Contacto',
+    plansBadge: 'Precios', plansTitle: 'Elige el plan que más te conviene', plansSub: 'Todos los planes incluyen escáner de barras, baúl de documentos y soporte en 6 idiomas.',
+    planFree: 'Gratis', planPersonal: 'Personal', planFamily: 'Familia', planPremium: 'Premium', planPopular: 'El más popular', planSeeApp: 'Precio en la app',
+    rowPrivateItems: 'Artículos privados', rowBizItems: 'Artículos de negocio', rowDocs: 'Documentos del baúl', rowMembers: 'Compartir almacén', rowBackup: 'Copia de fotos y docs', rowBizFeatures: 'Almacén empresarial', rowOrders: 'Informes de pedidos + email a proveedor', rowCsv: 'Exportar / importar CSV',
+    valUnlimited: 'Ilimitado', val50Preview: '50 (vista previa)', val1Person: '1 usuario', val5People: 'hasta 5', val10People: 'hasta 10', valPreview: 'Vista previa',
+    ctaFree: 'Empieza gratis', ctaDownload: 'Descargar app',
+    plansNote: '💡 Precios en Google Play y App Store. Todos los planes de pago incluyen prueba gratuita.',
+  },
+
+  // ── Русский ──────────────────────────────
+  ru: {
+    navFeatures: 'Функции', navUpdates: 'Обновления', navPlans: 'Тарифы', navPrivacy: 'Конфиденциальность', navTerms: 'Условия', navContact: 'Контакты', navCta: 'Присоединиться →',
+    heroBadge: 'Умное управление запасами · Скоро',
+    heroLine1: 'Умное управление запасами.',
+    heroLine2: 'Для бизнеса, дома и всего, что между ними.',
+    heroSubtitle: 'От бизнес-склада до личного хранилища –<br class="hidden sm:block" />полный контроль над вашими запасами и документами в одном месте.<br class="hidden sm:block" />Просто, быстро и безопасно.',
+    storeDownloadOn: 'Скачать в', storeGetItOn: 'Доступно в', storeSoon: 'Скоро',
+    mockSubtitle: 'Управление запасами · Хранилище', mockBusiness: '📦 Бизнес-склад', mockPrivate: '🏠 Личный склад', mockVault: '🔒 Хранилище',
+    featuresBadge: 'Функции', featuresTitle: 'Всё необходимое в одном месте',
+    featuresSub: 'Одна платформа, охватывающая все ваши потребности –<br class="hidden sm:block" />от большого склада до полки дома.',
+    f1Title: 'Бизнес-склад',               f1Desc: 'Роли команды, SKU и поставщики, отчёты по заказам, оповещения о низком запасе, экспорт Excel — и заказы поставщикам прямо из WhatsApp.',
+    f2Title: 'Защищённое Хранилище',       f2Desc: 'Гарантии, счета и документы с биометрической защитой. Напоминания об истечении срока — и общий доступ по защищённой ссылке.',
+    f3Title: 'Сканер штрих-кодов',         f3Desc: 'Добавляйте товары за секунды — название, SKU и фото заполняются автоматически. Массовый импорт через CSV.',
+    f4Title: 'Резервное копирование',       f4Desc: 'Фото товаров и файлы хранилища надёжно сохраняются в облаке. Данные в безопасности, даже если вы потеряете телефон.',
+    f5Title: 'Полный контроль запасов',    f5Desc: 'Инвентаризация с отчётом расхождений, полный журнал активности, состояние товаров и фильтр залежалого товара.',
+    f6Title: 'Многоязычность',             f6Desc: 'Полный интерфейс на иврите, английском, арабском, французском, испанском и русском – включая полную поддержку RTL.',
+    stat1: 'Поддерживаемых языков', stat2: 'Товаров в Premium', stat3: 'Членов команды на склад', stat4: 'Биометрически защищено',
+    newsletterBadge: 'Обновления', newsletterTitle: 'Будьте первым, кто узнает',
+    newsletterSub: 'Когда мы запустимся, вы захотите быть там.<br />Подпишитесь на обновления и получите ранний доступ.',
+    emailPlaceholder: 'Ваш адрес электронной почты...', newsletterBtn: 'Присоединиться →',
+    newsletterSuccess: '✅ Подписались! Мы сообщим вам первым.', newsletterNote: 'Мы не рассылаем спам. Безопасно.',
+    footerPrivacy: 'Политика конфиденциальности', footerTerms: 'Условия использования', footerSupport: 'Поддержка', footerContact: 'Контакты',
+    plansBadge: 'Тарифы', plansTitle: 'Выберите подходящий план', plansSub: 'Все планы включают сканер штрих-кодов, хранилище документов и поддержку 6 языков.',
+    planFree: 'Бесплатно', planPersonal: 'Личный', planFamily: 'Семейный', planPremium: 'Премиум', planPopular: 'Самый популярный', planSeeApp: 'Цена в приложении',
+    rowPrivateItems: 'Личные товары', rowBizItems: 'Бизнес-товары', rowDocs: 'Документы хранилища', rowMembers: 'Общий склад', rowBackup: 'Резервное фото и документы', rowBizFeatures: 'Бизнес-склад', rowOrders: 'Отчёты по заказам + email поставщику', rowCsv: 'Экспорт / импорт CSV',
+    valUnlimited: 'Без ограничений', val50Preview: '50 (просмотр)', val1Person: '1 пользователь', val5People: 'до 5', val10People: 'до 10', valPreview: 'Просмотр',
+    ctaFree: 'Начать бесплатно', ctaDownload: 'Скачать приложение',
+    plansNote: '💡 Цены на Google Play и App Store. Все платные планы включают бесплатный пробный период.',
+  },
+};
+
+// ─────────────────────────────────────────────
+// 3. Apply language
+// ─────────────────────────────────────────────
+let currentLang = 'he';
+
+function setLanguage(lang) {
+  if (!i18n[lang]) return;
+  currentLang = lang;
+  localStorage.setItem('stoxv_lang', lang);
+
+  const t      = i18n[lang];
+  const meta   = LANG_META[lang];
+  const isRTL  = meta.rtl;
+
+  // Direction + lang attribute
+  document.documentElement.lang = lang;
+  document.documentElement.dir  = isRTL ? 'rtl' : 'ltr';
+
+  // text content
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] != null) el.textContent = t[key];
+  });
+
+  // innerHTML (allows <br> etc.)
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (t[key] != null) el.innerHTML = t[key];
+  });
+
+  // placeholder attributes
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] != null) el.placeholder = t[key];
+  });
+
+  // title tag
+  document.title = lang === 'he' ? 'StoxV – ניהול מלאי חכם'
+                 : lang === 'ar' ? 'StoxV – إدارة المخزون الذكية'
+                 : lang === 'fr' ? 'StoxV – Gestion d\'inventaire intelligente'
+                 : lang === 'es' ? 'StoxV – Gestión de inventario inteligente'
+                 : lang === 'ru' ? 'StoxV – Умное управление запасами'
+                 : 'StoxV – Smart Inventory Management';
+
+  // Switcher button label
+  document.getElementById('langLabel').textContent = meta.label;
+
+  // Dropdown active state
+  document.querySelectorAll('.lang-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+
+  // Close dropdown
+  closeLangMenu();
+}
+
+// ─────────────────────────────────────────────
+// 4. Language detection
+// ─────────────────────────────────────────────
+function detectLanguage() {
+  const saved = localStorage.getItem('stoxv_lang');
+  if (saved && i18n[saved]) return saved;
+  const code = (navigator.language || navigator.userLanguage || 'he').slice(0, 2).toLowerCase();
+  return i18n[code] ? code : 'he';
+}
+
+// ─────────────────────────────────────────────
+// 5. Dropdown open/close
+// ─────────────────────────────────────────────
+const langMenu    = document.getElementById('langMenu');
+const langBtn     = document.getElementById('langBtn');
+const langChevron = document.getElementById('langChevron');
+
+function openLangMenu()  {
+  langMenu.classList.remove('hidden');
+  langBtn.setAttribute('aria-expanded', 'true');
+  langChevron.style.transform = 'rotate(180deg)';
+}
+function closeLangMenu() {
+  langMenu.classList.add('hidden');
+  langBtn.setAttribute('aria-expanded', 'false');
+  langChevron.style.transform = '';
+}
+
+langBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  langMenu.classList.contains('hidden') ? openLangMenu() : closeLangMenu();
+});
+
+document.addEventListener('click', () => closeLangMenu());
+langMenu.addEventListener('click', e => e.stopPropagation());
+
+// Keyboard navigation for dropdown
+langBtn.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLangMenu(); }
+  if (e.key === 'Escape') closeLangMenu();
+});
+
+// Wire all lang-option buttons
+document.querySelectorAll('.lang-option[data-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+});
+
+// ─────────────────────────────────────────────
+// 6. Mobile hamburger
+// ─────────────────────────────────────────────
+const menuToggle  = document.getElementById('menuToggle');
+const mobileMenu  = document.getElementById('mobileMenu');
+menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+
+// ─────────────────────────────────────────────
+// 7. Newsletter form
+// ─────────────────────────────────────────────
+function handleSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('emailInput').value;
+  if (!email) return;
+  document.getElementById('newsletterForm').style.display = 'none';
+  document.getElementById('formMsg').classList.remove('hidden');
+  // TODO: wire to your email provider (Mailchimp, Resend, etc.)
+  console.log('Subscribed:', email);
+}
+
+// ─────────────────────────────────────────────
+// 8. Smooth scroll
+// ─────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// ─────────────────────────────────────────────
+// 9. Init
+// ─────────────────────────────────────────────
+setLanguage(detectLanguage());
+</script>
 
 </body>
 </html>
