@@ -105,7 +105,7 @@
 
     <!-- Logo -->
     <a href="#" class="flex items-center gap-3 flex-shrink-0">
-      <img src="stoxv_icon.jpg" alt="StoxV" class="w-9 h-9 rounded-xl object-cover" />
+      <img src="icon.png" alt="StoxV" class="w-9 h-9 rounded-xl object-cover" />
       <span class="text-xl font-extrabold tracking-tight text-white">Stox<span class="text-brand-400">V</span></span>
     </a>
 
@@ -237,7 +237,7 @@
     <div class="mt-16 animate-fadeup delay-3">
       <div class="glass rounded-3xl p-1 mx-auto max-w-sm shadow-2xl shadow-brand-900/30">
         <div class="bg-surface rounded-[22px] p-6 flex flex-col items-center gap-4">
-          <img src="stoxv_icon.jpg" alt="StoxV" class="w-20 h-20 rounded-2xl shadow-lg" />
+          <img src="icon.png" alt="StoxV" class="w-20 h-20 rounded-2xl shadow-lg" />
           <div class="text-center">
             <div class="text-white font-extrabold text-lg">StoxV</div>
             <div class="text-gray-500 text-sm mt-1" data-i18n="mockSubtitle">ניהול מלאי · כספת מסמכים</div>
@@ -308,7 +308,7 @@
   <div class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
     <div><div class="text-4xl font-extrabold text-brand-400">6+</div><div class="text-gray-500 text-sm mt-1" data-i18n="stat1">שפות נתמכות</div></div>
     <div><div class="text-4xl font-extrabold text-brand-400">∞</div><div class="text-gray-500 text-sm mt-1"  data-i18n="stat2">פריטי מלאי בפרמיום</div></div>
-    <div><div class="text-4xl font-extrabold text-brand-400">10</div><div class="text-gray-500 text-sm mt-1" data-i18n="stat3">חברי צוות למחסן עסקי</div></div>
+    <div><div class="text-4xl font-extrabold text-brand-400">∞</div><div class="text-gray-500 text-sm mt-1" data-i18n="stat3">חברי צוות ב-Business</div></div>
     <div><div class="text-4xl font-extrabold text-brand-400">100%</div><div class="text-gray-500 text-sm mt-1" data-i18n="stat4">מוגן ביומטרית</div></div>
   </div>
 </section>
@@ -326,102 +326,150 @@
     </div>
 
     <!-- Plan comparison table -->
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto rounded-2xl" style="border:1px solid rgba(255,255,255,.07)">
       <table class="w-full text-sm border-separate border-spacing-0">
         <thead>
           <tr>
-            <th class="text-start text-gray-500 font-medium py-3 px-4 w-2/5"></th>
-            <th class="text-center py-3 px-4">
+            <th class="text-start text-gray-500 font-medium py-4 px-4 w-2/5 bg-white/[0.02]"></th>
+            <!-- Free -->
+            <th class="text-center py-4 px-4 bg-white/[0.02]">
               <div class="text-white font-bold text-base" data-i18n="planFree">חינמי</div>
               <div class="text-brand-400 font-extrabold text-xl mt-1">$0</div>
             </th>
-            <th class="text-center py-3 px-4">
-              <div class="text-white font-bold text-base" data-i18n="planPersonal">אישי</div>
-              <div class="text-gray-400 text-xs mt-1" data-i18n="planSeeApp">מחיר באפליקציה</div>
+            <!-- Home -->
+            <th class="text-center py-4 px-4 bg-white/[0.02]">
+              <div class="text-white font-bold text-base" data-i18n="planHome">Home 🏠</div>
+              <div class="text-gray-500 text-xs mt-1" data-i18n="planSeeApp">מחיר באפליקציה</div>
             </th>
-            <th class="text-center py-3 px-4">
-              <div class="text-white font-bold text-base" data-i18n="planFamily">משפחה</div>
-              <div class="text-gray-400 text-xs mt-1" data-i18n="planSeeApp">מחיר באפליקציה</div>
-            </th>
-            <th class="text-center py-3 px-4 relative">
-              <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-xs font-bold px-3 py-0.5 rounded-full whitespace-nowrap" data-i18n="planPopular">הכי פופולרי</div>
-              <div class="text-brand-400 font-bold text-base" data-i18n="planPremium">פרמיום</div>
-              <div class="text-gray-400 text-xs mt-1" data-i18n="planSeeApp">מחיר באפליקציה</div>
+            <!-- Business -->
+            <th class="text-center py-4 px-5" style="background:rgba(34,197,94,.08); border-top:2px solid rgba(34,197,94,.45); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">
+              <div class="mb-2">
+                <span class="inline-block bg-brand-500 text-white text-xs font-bold px-3 py-0.5 rounded-full whitespace-nowrap" data-i18n="planPopular">הכי פופולרי</span>
+              </div>
+              <div class="text-brand-400 font-extrabold text-xl leading-tight" data-i18n="planBusiness">Business 👑</div>
+              <div class="text-gray-500 text-xs mt-1" data-i18n="planSeeApp">מחיר באפליקציה</div>
             </th>
           </tr>
         </thead>
         <tbody>
-          <!-- Private items -->
+          <!-- Total items -->
           <tr class="border-t border-white/5">
-            <td class="py-3 px-4 text-gray-400" data-i18n="rowPrivateItems">פריטים פרטיים</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowTotalItems">פריטי מלאי (סה״כ)</td>
+            <td class="text-center py-3 px-4 text-white">50</td>
+            <td class="text-center py-3 px-4 text-brand-300 font-semibold" data-i18n="valUnlimited">ללא הגבלה</td>
+            <td class="text-center py-3 px-5 text-brand-300 font-semibold" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)" data-i18n="valUnlimited">ללא הגבלה</td>
           </tr>
           <!-- Business items -->
           <tr class="border-t border-white/5 bg-white/[0.02]">
             <td class="py-3 px-4 text-gray-400" data-i18n="rowBizItems">פריטים עסקיים</td>
             <td class="text-center py-3 px-4 text-gray-500" data-i18n="val50Preview">50 (תצוגה)</td>
             <td class="text-center py-3 px-4 text-gray-500" data-i18n="val50Preview">50 (תצוגה)</td>
-            <td class="text-center py-3 px-4 text-gray-500" data-i18n="val50Preview">50 (תצוגה)</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+            <td class="text-center py-3 px-5 text-brand-300 font-semibold" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)" data-i18n="valUnlimited">ללא הגבלה</td>
           </tr>
           <!-- Vault docs -->
           <tr class="border-t border-white/5">
             <td class="py-3 px-4 text-gray-400" data-i18n="rowDocs">מסמכי כספת</td>
-            <td class="text-center py-3 px-4 text-white">10</td>
-            <td class="text-center py-3 px-4 text-white">50</td>
+            <td class="text-center py-3 px-4 text-white">20</td>
             <td class="text-center py-3 px-4 text-white">500</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="valUnlimited">ללא הגבלה</td>
+            <td class="text-center py-3 px-5 text-brand-300 font-semibold" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)" data-i18n="valUnlimited">ללא הגבלה</td>
           </tr>
-          <!-- Shared users -->
+          <!-- Warehouses -->
           <tr class="border-t border-white/5 bg-white/[0.02]">
-            <td class="py-3 px-4 text-gray-400" data-i18n="rowMembers">שיתוף מחסן</td>
-            <td class="text-center py-3 px-4 text-gray-500">—</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="val1Person">1 משתמש</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="val5People">עד 5</td>
-            <td class="text-center py-3 px-4 text-white" data-i18n="val10People">עד 10</td>
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowWarehouses">מחסנות</td>
+            <td class="text-center py-3 px-4 text-white">2</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
           </tr>
-          <!-- Photo & doc backup -->
+          <!-- Cloud backup -->
           <tr class="border-t border-white/5">
             <td class="py-3 px-4 text-gray-400" data-i18n="rowBackup">גיבוי תמונות ומסמכים</td>
-            <td class="text-center py-3 px-4 text-gray-600">—</td>
             <td class="text-center py-3 px-4 text-brand-400">✓</td>
             <td class="text-center py-3 px-4 text-brand-400">✓</td>
-            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
           </tr>
-          <!-- Business features -->
+          <!-- Low-stock alerts -->
           <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowLowStock">התראות מלאי נמוך</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
+          </tr>
+          <!-- Document expiry reminders -->
+          <tr class="border-t border-white/5">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowDocExpiry">תזכורות תפוגת מסמכים</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
+          </tr>
+          <!-- Vault sharing -->
+          <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowVaultShare">שיתוף כספת</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
+          </tr>
+          <!-- Warehouse sharing -->
+          <tr class="border-t border-white/5">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowMembers">שיתוף מחסן</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-white" data-i18n="valViewerOnly">עד 5 (צופה)</td>
+            <td class="text-center py-3 px-5 text-brand-300 font-semibold" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)" data-i18n="valUnlimited">ללא הגבלה</td>
+          </tr>
+          <!-- CSV export -->
+          <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowCsv">ייצוא CSV / Excel</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
+          </tr>
+          <!-- Business warehouse (full) -->
+          <tr class="border-t border-white/5">
             <td class="py-3 px-4 text-gray-400" data-i18n="rowBizFeatures">ניהול מחסן עסקי</td>
             <td class="text-center py-3 px-4 text-gray-500" data-i18n="valPreview">תצוגה</td>
             <td class="text-center py-3 px-4 text-gray-500" data-i18n="valPreview">תצוגה</td>
-            <td class="text-center py-3 px-4 text-gray-500" data-i18n="valPreview">תצוגה</td>
-            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
+          </tr>
+          <!-- Supplier & SKU -->
+          <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowSupplierSku">ספקים ו-SKU</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
           </tr>
           <!-- Order reports -->
           <tr class="border-t border-white/5">
             <td class="py-3 px-4 text-gray-400" data-i18n="rowOrders">דוחות הזמנות + מייל לספקים</td>
-            <td class="text-center py-3 px-4 text-gray-600">—</td>
-            <td class="text-center py-3 px-4 text-gray-600">—</td>
-            <td class="text-center py-3 px-4 text-gray-600">—</td>
-            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
           </tr>
-          <!-- CSV export -->
+          <!-- PDF export -->
           <tr class="border-t border-white/5 bg-white/[0.02]">
-            <td class="py-3 px-4 text-gray-400" data-i18n="rowCsv">ייצוא / ייבוא CSV</td>
-            <td class="text-center py-3 px-4 text-gray-600">—</td>
-            <td class="text-center py-3 px-4 text-gray-600">—</td>
-            <td class="text-center py-3 px-4 text-brand-400">✓</td>
-            <td class="text-center py-3 px-4 text-brand-400">✓</td>
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowPdf">ייצוא PDF</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
+          </tr>
+          <!-- Dead stock analytics -->
+          <tr class="border-t border-white/5">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowDeadStock">ניתוח מלאי ישן</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
+          </tr>
+          <!-- Stocktake -->
+          <tr class="border-t border-white/5 bg-white/[0.02]">
+            <td class="py-3 px-4 text-gray-400" data-i18n="rowStocktake">ספירת מלאי (Stocktake)</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-4 text-gray-500">—</td>
+            <td class="text-center py-3 px-5 text-brand-400" style="background:rgba(34,197,94,.06); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2)">✓</td>
           </tr>
           <!-- CTA row -->
           <tr class="border-t border-white/5">
             <td class="py-4 px-4"></td>
             <td class="text-center py-4 px-4"><a href="#newsletter" class="inline-block border border-white/20 text-gray-300 text-xs font-semibold px-4 py-2 rounded-lg hover:border-brand-400 transition-colors" data-i18n="ctaFree">התחל בחינם</a></td>
             <td class="text-center py-4 px-4"><a href="#newsletter" class="inline-block border border-white/20 text-gray-300 text-xs font-semibold px-4 py-2 rounded-lg hover:border-brand-400 transition-colors" data-i18n="ctaDownload">הורד את האפליקציה</a></td>
-            <td class="text-center py-4 px-4"><a href="#newsletter" class="inline-block border border-white/20 text-gray-300 text-xs font-semibold px-4 py-2 rounded-lg hover:border-brand-400 transition-colors" data-i18n="ctaDownload">הורד את האפליקציה</a></td>
-            <td class="text-center py-4 px-4"><a href="#newsletter" class="inline-block bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors" data-i18n="ctaDownload">הורד את האפליקציה</a></td>
+            <td class="text-center py-4 px-5" style="background:rgba(34,197,94,.08); border-bottom:2px solid rgba(34,197,94,.45); border-inline-start:1px solid rgba(34,197,94,.2); border-inline-end:1px solid rgba(34,197,94,.2); border-radius:0 0 12px 12px"><a href="#newsletter" class="inline-block bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors" data-i18n="ctaDownload">הורד את האפליקציה</a></td>
           </tr>
         </tbody>
       </table>
@@ -460,13 +508,13 @@
 <footer class="border-t border-white/5 py-10 px-6">
   <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-gray-500">
     <div class="flex items-center gap-3">
-      <img src="stoxv_icon.jpg" alt="StoxV" class="w-7 h-7 rounded-lg object-cover opacity-70" />
+      <img src="icon.png" alt="StoxV" class="w-7 h-7 rounded-lg object-cover opacity-70" />
       <span>© 2026 Shlez. All rights reserved. · <a href="https://stoxv.com" class="hover:text-gray-300 transition-colors">stoxv.com</a></span>
     </div>
     <div class="flex items-center gap-6">
       <a href="/privacy"  class="hover:text-gray-300 transition-colors" data-i18n="footerPrivacy">מדיניות פרטיות</a>
       <a href="/terms"   class="hover:text-gray-300 transition-colors" data-i18n="footerTerms">תנאי שימוש</a>
-      <a href="/support.html" class="hover:text-gray-300 transition-colors" data-i18n="footerSupport">תמיכה</a>
+      <a href="mailto:support@stoxv.com" class="hover:text-gray-300 transition-colors" data-i18n="footerSupport">תמיכה</a>
       <a href="mailto:support@stoxv.com" class="hover:text-gray-300 transition-colors" data-i18n="footerContact">צור קשר</a>
     </div>
   </div>
@@ -511,16 +559,16 @@ const i18n = {
     f4Title: 'גיבוי תמונות ומסמכים', f4Desc: 'תמונות פריטים וקבצי הכספת מגובים לענן בצורה מאובטחת. המידע שלך בטוח גם אם תאבד את הטלפון.',
     f5Title: 'שליטה מלאה במלאי',    f5Desc: 'ספירת מלאי (Stocktake) עם דוח פערים, יומן פעילות מלא, מעקב מצב פריט וסינון מלאי ישן — לא תפספס כלום.',
     f6Title: 'ריבוי שפות',           f6Desc: 'ממשק מלא בעברית, אנגלית, ערבית, צרפתית, ספרדית ורוסית – כולל תמיכה מלאה ב-RTL.',
-    stat1: 'שפות נתמכות', stat2: 'פריטי מלאי בפרמיום', stat3: 'חברי צוות למחסן עסקי', stat4: 'מוגן ביומטרית',
+    stat1: 'שפות נתמכות', stat2: 'פריטי מלאי בפרמיום', stat3: 'חברי צוות ב-Business', stat4: 'מוגן ביומטרית',
     newsletterBadge: 'עדכונים', newsletterTitle: 'היה הראשון לדעת',
     newsletterSub: 'כשאנחנו עולים לאוויר, תרצה להיות שם.<br />הרשם לעדכונים וקבל גישה מוקדמת.',
     emailPlaceholder: 'כתובת המייל שלך...', newsletterBtn: 'הצטרף',
     newsletterSuccess: '✅ נרשמת בהצלחה! נעדכן אותך ראשון.', newsletterNote: 'אנחנו לא שולחים ספאם. בטוח. מאובטח.',
     footerPrivacy: 'מדיניות פרטיות', footerTerms: 'תנאי שימוש', footerSupport: 'תמיכה', footerContact: 'צור קשר',
     plansBadge: 'מנויים', plansTitle: 'בחר את המסלול שמתאים לך', plansSub: 'כל המסלולים כוללים סריקת ברקוד, כספת מסמכים ותמיכה ב-6 שפות.',
-    planFree: 'חינמי', planPersonal: 'אישי', planFamily: 'משפחה', planPremium: 'פרמיום', planPopular: 'הכי פופולרי', planSeeApp: 'מחיר באפליקציה',
-    rowPrivateItems: 'פריטים פרטיים', rowBizItems: 'פריטים עסקיים', rowDocs: 'מסמכי כספת', rowMembers: 'שיתוף מחסן', rowBackup: 'גיבוי תמונות ומסמכים', rowBizFeatures: 'ניהול מחסן עסקי', rowOrders: 'דוחות הזמנות + מייל לספקים', rowCsv: 'ייצוא / ייבוא CSV',
-    valUnlimited: 'ללא הגבלה', val50Preview: '50 (תצוגה)', val1Person: 'משתמש 1', val5People: 'עד 5', val10People: 'עד 10', valPreview: 'תצוגה',
+    planFree: 'חינמי', planHome: 'Home 🏠', planBusiness: 'Business 👑', planPopular: 'הכי פופולרי', planSeeApp: 'מחיר באפליקציה',
+    rowTotalItems: 'פריטי מלאי (סה״כ)', rowBizItems: 'פריטים עסקיים', rowDocs: 'מסמכי כספת', rowWarehouses: 'מחסנות', rowBackup: 'גיבוי תמונות ומסמכים', rowLowStock: 'התראות מלאי נמוך', rowDocExpiry: 'תזכורות תפוגת מסמכים', rowVaultShare: 'שיתוף כספת', rowMembers: 'שיתוף מחסן', rowCsv: 'ייצוא CSV / Excel', rowBizFeatures: 'ניהול מחסן עסקי', rowSupplierSku: 'ספקים ו-SKU', rowOrders: 'דוחות הזמנות + מייל לספקים', rowPdf: 'ייצוא PDF', rowDeadStock: 'ניתוח מלאי ישן', rowStocktake: 'ספירת מלאי (Stocktake)',
+    valUnlimited: 'ללא הגבלה', val50Preview: '50 (תצוגה)', valViewerOnly: 'עד 5 (צופה)', valPreview: 'תצוגה',
     ctaFree: 'התחל בחינם', ctaDownload: 'הורד את האפליקציה',
     plansNote: '💡 המחירים מוצגים ב-Google Play וב-App Store. כל המסלולים כוללים ניסיון חינמי.',
   },
@@ -542,16 +590,16 @@ const i18n = {
     f4Title: 'Photo & Doc Backup',    f4Desc: 'Item photos and vault files are securely backed up to the cloud. Your data is safe even if you lose your phone.',
     f5Title: 'Full Inventory Control', f5Desc: 'Stocktake with gap report, full activity log, item condition tracking and dead-stock filter — nothing slips through.',
     f6Title: 'Multi-Language',         f6Desc: 'Full UI in Hebrew, English, Arabic, French, Spanish and Russian – including full RTL support.',
-    stat1: 'Supported Languages', stat2: 'Items in Premium', stat3: 'Team Members per Warehouse', stat4: 'Biometrically Protected',
+    stat1: 'Supported Languages', stat2: 'Items in Premium', stat3: 'Team Members in Business', stat4: 'Biometrically Protected',
     newsletterBadge: 'Updates', newsletterTitle: 'Be the First to Know',
     newsletterSub: 'When we launch, you\'ll want to be there.<br />Sign up for updates and get early access.',
     emailPlaceholder: 'Your email address...', newsletterBtn: 'Join →',
     newsletterSuccess: '✅ Subscribed! We\'ll update you first.', newsletterNote: 'We don\'t send spam. Safe. Secure.',
     footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Service', footerSupport: 'Support', footerContact: 'Contact',
     plansBadge: 'Pricing', plansTitle: 'Choose the plan that fits you', plansSub: 'All plans include barcode scanning, document vault, and full 6-language support.',
-    planFree: 'Free', planPersonal: 'Personal', planFamily: 'Family', planPremium: 'Premium', planPopular: 'Most Popular', planSeeApp: 'See app for pricing',
-    rowPrivateItems: 'Private items', rowBizItems: 'Business items', rowDocs: 'Vault documents', rowMembers: 'Warehouse sharing', rowBackup: 'Photo & doc backup', rowBizFeatures: 'Business warehouse', rowOrders: 'Order reports + supplier email', rowCsv: 'CSV export / import',
-    valUnlimited: 'Unlimited', val50Preview: '50 (preview)', val1Person: '1 user', val5People: 'up to 5', val10People: 'up to 10', valPreview: 'Preview',
+    planFree: 'Free', planHome: 'Home 🏠', planBusiness: 'Business 👑', planPopular: 'Most Popular', planSeeApp: 'See app for pricing',
+    rowTotalItems: 'Inventory items (total)', rowBizItems: 'Business items', rowDocs: 'Vault documents', rowWarehouses: 'Warehouses', rowBackup: 'Photo & doc backup', rowLowStock: 'Low-stock alerts', rowDocExpiry: 'Expiry reminders', rowVaultShare: 'Vault sharing', rowMembers: 'Warehouse sharing', rowCsv: 'CSV / Excel export', rowBizFeatures: 'Business warehouse', rowSupplierSku: 'Supplier & SKU', rowOrders: 'Order reports + supplier email', rowPdf: 'PDF export', rowDeadStock: 'Dead stock analytics', rowStocktake: 'Stocktake',
+    valUnlimited: 'Unlimited', val50Preview: '50 (preview)', valViewerOnly: 'up to 5 (viewer)', valPreview: 'Preview',
     ctaFree: 'Start free', ctaDownload: 'Download app',
     plansNote: '💡 Prices shown on Google Play and App Store. All paid plans include a free trial.',
   },
@@ -573,16 +621,16 @@ const i18n = {
     f4Title: 'نسخ الصور والمستندات', f4Desc: 'صور العناصر وملفات الخزنة مدعومة بأمان على السحابة. بياناتك آمنة حتى لو فقدت هاتفك.',
     f5Title: 'تحكم كامل بالمخزون', f5Desc: 'جرد المخزون مع تقرير الفجوات، سجل نشاط كامل، تتبع حالة العنصر وفلتر المخزون الراكد — لن يفوتك شيء.',
     f6Title: 'تعدد اللغات',       f6Desc: 'واجهة كاملة بالعبرية والإنجليزية والعربية والفرنسية والإسبانية والروسية – بما في ذلك دعم RTL الكامل.',
-    stat1: 'لغات مدعومة', stat2: 'عناصر في الباقة المدفوعة', stat3: 'أعضاء الفريق لكل مستودع', stat4: 'محمي بيومترياً',
+    stat1: 'لغات مدعومة', stat2: 'عناصر في الباقة المدفوعة', stat3: 'أعضاء الفريق في Business', stat4: 'محمي بيومترياً',
     newsletterBadge: 'التحديثات', newsletterTitle: 'كن أول من يعلم',
     newsletterSub: 'عندما نطلق، ستريد أن تكون هناك.<br />اشترك للحصول على التحديثات والوصول المبكر.',
     emailPlaceholder: 'عنوان بريدك الإلكتروني...', newsletterBtn: 'انضم',
     newsletterSuccess: '✅ تم الاشتراك! سنخبرك أولاً.', newsletterNote: 'لا نرسل بريداً عشوائياً. آمن ومضمون.',
     footerPrivacy: 'سياسة الخصوصية', footerTerms: 'شروط الخدمة', footerSupport: 'الدعم', footerContact: 'اتصل بنا',
     plansBadge: 'الأسعار', plansTitle: 'اختر الخطة المناسبة لك', plansSub: 'تشمل جميع الخطط مسح الباركود وخزنة المستندات ودعم 6 لغات.',
-    planFree: 'مجاني', planPersonal: 'شخصي', planFamily: 'عائلي', planPremium: 'بريميوم', planPopular: 'الأكثر شعبية', planSeeApp: 'السعر في التطبيق',
-    rowPrivateItems: 'عناصر خاصة', rowBizItems: 'عناصر الأعمال', rowDocs: 'مستندات الخزنة', rowMembers: 'مشاركة المستودع', rowBackup: 'نسخ الصور والمستندات', rowBizFeatures: 'مستودع الأعمال', rowOrders: 'تقارير الطلبات + بريد الموردين', rowCsv: 'تصدير / استيراد CSV',
-    valUnlimited: 'غير محدود', val50Preview: '50 (معاينة)', val1Person: 'مستخدم 1', val5People: 'حتى 5', val10People: 'حتى 10', valPreview: 'معاينة',
+    planFree: 'مجاني', planHome: 'Home 🏠', planBusiness: 'Business 👑', planPopular: 'الأكثر شعبية', planSeeApp: 'السعر في التطبيق',
+    rowTotalItems: 'عناصر المخزون (إجمالي)', rowBizItems: 'عناصر الأعمال', rowDocs: 'مستندات الخزنة', rowWarehouses: 'المستودعات', rowBackup: 'نسخ الصور والمستندات', rowLowStock: 'تنبيهات نقص المخزون', rowDocExpiry: 'تذكيرات انتهاء الصلاحية', rowVaultShare: 'مشاركة الخزنة', rowMembers: 'مشاركة المستودع', rowCsv: 'تصدير CSV / Excel', rowBizFeatures: 'مستودع الأعمال', rowSupplierSku: 'الموردون و-SKU', rowOrders: 'تقارير الطلبات + بريد الموردين', rowPdf: 'تصدير PDF', rowDeadStock: 'تحليل المخزون الراكد', rowStocktake: 'جرد المخزون',
+    valUnlimited: 'غير محدود', val50Preview: '50 (معاينة)', valViewerOnly: 'حتى 5 (مشاهد)', valPreview: 'معاينة',
     ctaFree: 'ابدأ مجاناً', ctaDownload: 'تنزيل التطبيق',
     plansNote: '💡 الأسعار معروضة على Google Play وApp Store. تشمل جميع الخطط المدفوعة تجربة مجانية.',
   },
@@ -604,16 +652,16 @@ const i18n = {
     f4Title: 'Sauvegarde Photos & Docs', f4Desc: 'Photos d\'articles et fichiers du coffre sauvegardés en toute sécurité. Vos données sont protégées même si vous perdez votre téléphone.',
     f5Title: 'Contrôle d\'Inventaire', f5Desc: 'Inventaire avec rapport d\'écart, journal d\'activité complet, suivi de l\'état des articles et filtre de stock mort — rien n\'échappe.',
     f6Title: 'Multilingue',            f6Desc: 'Interface complète en hébreu, anglais, arabe, français, espagnol et russe – avec support RTL complet.',
-    stat1: 'Langues supportées', stat2: 'Articles en Premium', stat3: 'Membres d\'équipe par entrepôt', stat4: 'Protégé biométriquement',
+    stat1: 'Langues supportées', stat2: 'Articles en Premium', stat3: 'Membres d\'équipe en Business', stat4: 'Protégé biométriquement',
     newsletterBadge: 'Mises à jour', newsletterTitle: 'Soyez le Premier à Savoir',
     newsletterSub: 'Quand nous lançons, vous voudrez être là.<br />Inscrivez-vous pour les mises à jour et l\'accès anticipé.',
     emailPlaceholder: 'Votre adresse email...', newsletterBtn: 'Rejoindre →',
     newsletterSuccess: '✅ Inscrit ! Nous vous informerons en premier.', newsletterNote: 'Nous n\'envoyons pas de spam. Sûr. Sécurisé.',
     footerPrivacy: 'Politique de confidentialité', footerTerms: 'Conditions d\'utilisation', footerSupport: 'Assistance', footerContact: 'Contact',
     plansBadge: 'Tarifs', plansTitle: 'Choisissez le plan qui vous convient', plansSub: 'Tous les plans incluent le scan de codes-barres, le coffre-fort et le support 6 langues.',
-    planFree: 'Gratuit', planPersonal: 'Personnel', planFamily: 'Famille', planPremium: 'Premium', planPopular: 'Le plus populaire', planSeeApp: 'Prix dans l\'app',
-    rowPrivateItems: 'Articles privés', rowBizItems: 'Articles pro', rowDocs: 'Documents coffre', rowMembers: 'Partage d\'entrepôt', rowBackup: 'Sauvegarde photos & docs', rowBizFeatures: 'Entrepôt professionnel', rowOrders: 'Rapports de commande + email fournisseur', rowCsv: 'Export / import CSV',
-    valUnlimited: 'Illimité', val50Preview: '50 (aperçu)', val1Person: '1 utilisateur', val5People: 'jusqu\'à 5', val10People: 'jusqu\'à 10', valPreview: 'Aperçu',
+    planFree: 'Gratuit', planHome: 'Home 🏠', planBusiness: 'Business 👑', planPopular: 'Le plus populaire', planSeeApp: 'Prix dans l\'app',
+    rowTotalItems: 'Articles inventaire (total)', rowBizItems: 'Articles pro', rowDocs: 'Documents coffre', rowWarehouses: 'Entrepôts', rowBackup: 'Sauvegarde photos & docs', rowLowStock: 'Alertes stock bas', rowDocExpiry: 'Rappels d\'expiration', rowVaultShare: 'Partage du coffre', rowMembers: 'Partage d\'entrepôt', rowCsv: 'Export CSV / Excel', rowBizFeatures: 'Entrepôt professionnel', rowSupplierSku: 'Fournisseurs & SKU', rowOrders: 'Rapports de commande + email fournisseur', rowPdf: 'Export PDF', rowDeadStock: 'Analyse stock mort', rowStocktake: 'Inventaire (Stocktake)',
+    valUnlimited: 'Illimité', val50Preview: '50 (aperçu)', valViewerOnly: 'jusqu\'à 5 (lecteur)', valPreview: 'Aperçu',
     ctaFree: 'Commencer gratuitement', ctaDownload: 'Télécharger l\'app',
     plansNote: '💡 Prix affichés sur Google Play et App Store. Tous les plans payants incluent un essai gratuit.',
   },
@@ -635,16 +683,16 @@ const i18n = {
     f4Title: 'Copia de Fotos y Docs',        f4Desc: 'Las fotos de artículos y archivos del baúl se guardan en la nube de forma segura. Tus datos están seguros aunque pierdas el teléfono.',
     f5Title: 'Control de Inventario',        f5Desc: 'Recuento de inventario con informe de diferencias, registro de actividad completo, estado de artículos y filtro de stock muerto — sin sorpresas.',
     f6Title: 'Multiidioma',                  f6Desc: 'Interfaz completa en hebreo, inglés, árabe, francés, español y ruso – incluye soporte RTL completo.',
-    stat1: 'Idiomas soportados', stat2: 'Artículos en Premium', stat3: 'Miembros del equipo por almacén', stat4: 'Protegido biométricamente',
+    stat1: 'Idiomas soportados', stat2: 'Artículos en Premium', stat3: 'Miembros del equipo en Business', stat4: 'Protegido biométricamente',
     newsletterBadge: 'Actualizaciones', newsletterTitle: 'Sé el Primero en Saberlo',
     newsletterSub: 'Cuando lancemos, querrás estar ahí.<br />Regístrate para actualizaciones y acceso anticipado.',
     emailPlaceholder: 'Tu dirección de email...', newsletterBtn: 'Unirse →',
     newsletterSuccess: '✅ ¡Suscrito! Te informaremos primero.', newsletterNote: 'No enviamos spam. Seguro y protegido.',
     footerPrivacy: 'Política de privacidad', footerTerms: 'Términos de servicio', footerSupport: 'Soporte', footerContact: 'Contacto',
     plansBadge: 'Precios', plansTitle: 'Elige el plan que más te conviene', plansSub: 'Todos los planes incluyen escáner de barras, baúl de documentos y soporte en 6 idiomas.',
-    planFree: 'Gratis', planPersonal: 'Personal', planFamily: 'Familia', planPremium: 'Premium', planPopular: 'El más popular', planSeeApp: 'Precio en la app',
-    rowPrivateItems: 'Artículos privados', rowBizItems: 'Artículos de negocio', rowDocs: 'Documentos del baúl', rowMembers: 'Compartir almacén', rowBackup: 'Copia de fotos y docs', rowBizFeatures: 'Almacén empresarial', rowOrders: 'Informes de pedidos + email a proveedor', rowCsv: 'Exportar / importar CSV',
-    valUnlimited: 'Ilimitado', val50Preview: '50 (vista previa)', val1Person: '1 usuario', val5People: 'hasta 5', val10People: 'hasta 10', valPreview: 'Vista previa',
+    planFree: 'Gratis', planHome: 'Home 🏠', planBusiness: 'Business 👑', planPopular: 'El más popular', planSeeApp: 'Precio en la app',
+    rowTotalItems: 'Artículos inventario (total)', rowBizItems: 'Artículos de negocio', rowDocs: 'Documentos del baúl', rowWarehouses: 'Almacenes', rowBackup: 'Copia de fotos y docs', rowLowStock: 'Alertas de stock bajo', rowDocExpiry: 'Recordatorios de vencimiento', rowVaultShare: 'Compartir baúl', rowMembers: 'Compartir almacén', rowCsv: 'Exportar CSV / Excel', rowBizFeatures: 'Almacén empresarial', rowSupplierSku: 'Proveedores y SKU', rowOrders: 'Informes de pedidos + email a proveedor', rowPdf: 'Exportar PDF', rowDeadStock: 'Análisis stock muerto', rowStocktake: 'Recuento de inventario',
+    valUnlimited: 'Ilimitado', val50Preview: '50 (vista previa)', valViewerOnly: 'hasta 5 (visor)', valPreview: 'Vista previa',
     ctaFree: 'Empieza gratis', ctaDownload: 'Descargar app',
     plansNote: '💡 Precios en Google Play y App Store. Todos los planes de pago incluyen prueba gratuita.',
   },
@@ -666,16 +714,16 @@ const i18n = {
     f4Title: 'Резервное копирование',       f4Desc: 'Фото товаров и файлы хранилища надёжно сохраняются в облаке. Данные в безопасности, даже если вы потеряете телефон.',
     f5Title: 'Полный контроль запасов',    f5Desc: 'Инвентаризация с отчётом расхождений, полный журнал активности, состояние товаров и фильтр залежалого товара.',
     f6Title: 'Многоязычность',             f6Desc: 'Полный интерфейс на иврите, английском, арабском, французском, испанском и русском – включая полную поддержку RTL.',
-    stat1: 'Поддерживаемых языков', stat2: 'Товаров в Premium', stat3: 'Членов команды на склад', stat4: 'Биометрически защищено',
+    stat1: 'Поддерживаемых языков', stat2: 'Товаров в Premium', stat3: 'Членов команды в Business', stat4: 'Биометрически защищено',
     newsletterBadge: 'Обновления', newsletterTitle: 'Будьте первым, кто узнает',
     newsletterSub: 'Когда мы запустимся, вы захотите быть там.<br />Подпишитесь на обновления и получите ранний доступ.',
     emailPlaceholder: 'Ваш адрес электронной почты...', newsletterBtn: 'Присоединиться →',
     newsletterSuccess: '✅ Подписались! Мы сообщим вам первым.', newsletterNote: 'Мы не рассылаем спам. Безопасно.',
     footerPrivacy: 'Политика конфиденциальности', footerTerms: 'Условия использования', footerSupport: 'Поддержка', footerContact: 'Контакты',
     plansBadge: 'Тарифы', plansTitle: 'Выберите подходящий план', plansSub: 'Все планы включают сканер штрих-кодов, хранилище документов и поддержку 6 языков.',
-    planFree: 'Бесплатно', planPersonal: 'Личный', planFamily: 'Семейный', planPremium: 'Премиум', planPopular: 'Самый популярный', planSeeApp: 'Цена в приложении',
-    rowPrivateItems: 'Личные товары', rowBizItems: 'Бизнес-товары', rowDocs: 'Документы хранилища', rowMembers: 'Общий склад', rowBackup: 'Резервное фото и документы', rowBizFeatures: 'Бизнес-склад', rowOrders: 'Отчёты по заказам + email поставщику', rowCsv: 'Экспорт / импорт CSV',
-    valUnlimited: 'Без ограничений', val50Preview: '50 (просмотр)', val1Person: '1 пользователь', val5People: 'до 5', val10People: 'до 10', valPreview: 'Просмотр',
+    planFree: 'Бесплатно', planHome: 'Home 🏠', planBusiness: 'Business 👑', planPopular: 'Самый популярный', planSeeApp: 'Цена в приложении',
+    rowTotalItems: 'Товаров (всего)', rowBizItems: 'Бизнес-товары', rowDocs: 'Документы хранилища', rowWarehouses: 'Склады', rowBackup: 'Резервное фото и документы', rowLowStock: 'Оповещения о нехватке', rowDocExpiry: 'Напоминания об истечении срока', rowVaultShare: 'Общий доступ к хранилищу', rowMembers: 'Общий склад', rowCsv: 'Экспорт CSV / Excel', rowBizFeatures: 'Бизнес-склад', rowSupplierSku: 'Поставщики и SKU', rowOrders: 'Отчёты по заказам + email поставщику', rowPdf: 'Экспорт PDF', rowDeadStock: 'Анализ залежалого товара', rowStocktake: 'Инвентаризация',
+    valUnlimited: 'Без ограничений', val50Preview: '50 (просмотр)', valViewerOnly: 'до 5 (наблюдатель)', valPreview: 'Просмотр',
     ctaFree: 'Начать бесплатно', ctaDownload: 'Скачать приложение',
     plansNote: '💡 Цены на Google Play и App Store. Все платные планы включают бесплатный пробный период.',
   },
