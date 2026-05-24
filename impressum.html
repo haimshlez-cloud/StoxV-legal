@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impressum — StoxV</title>
+  <meta name="description" content="Impressum / Legal Notice for StoxV — required information under §5 TMG and EU regulations." />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14; --surface: #161a22; --border: #232834;
+      --accent: #4f7cff; --text: #e2e6f0; --muted: #7a8299;
+      --heading: #ffffff; --radius: 12px; --max-w: 760px;
+    }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem; line-height: 1.75; padding: 2rem 1.25rem 4rem;
+    }
+    .page-wrapper { max-width: var(--max-w); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem;
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+    .logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .logo span { color: var(--accent); }
+    .back-link { font-size: 0.85rem; color: var(--muted); text-decoration: none; }
+    .back-link:hover { color: var(--accent); }
+    .lang-switcher {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 2rem; padding: 1rem 1.25rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .lang-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem; font-weight: 600;
+      padding: 0.35rem 0.85rem; border-radius: 999px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--text); }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .lang-content { display: none; }
+    .lang-content.visible { display: block; }
+    .lang-content.rtl { direction: rtl; text-align: right; }
+    .badge {
+      display: inline-block; background: rgba(79,124,255,0.15); color: var(--accent);
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid rgba(79,124,255,0.3); margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 800; color: var(--heading); line-height: 1.2; margin-bottom: 0.75rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; color: var(--heading); margin-top: 2rem; margin-bottom: 0.75rem; }
+    p { margin-bottom: 0.75rem; color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .info-block {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+    }
+    .info-row { display: flex; gap: 0.75rem; padding: 0.4rem 0; }
+    .info-label { color: var(--muted); min-width: 130px; font-size: 0.9rem; }
+    .info-value { color: var(--text); font-size: 0.95rem; flex: 1; }
+    .doc-meta { color: var(--muted); font-size: 0.875rem; margin-bottom: 2rem; }
+    .disclaimer {
+      background: rgba(79,124,255,0.08); border-left: 3px solid var(--accent);
+      padding: 0.85rem 1.25rem; border-radius: 6px; margin: 1rem 0;
+      font-size: 0.92rem; color: var(--text);
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <a href="/" class="logo"><img src="/icon.png" alt="StoxV" /> Stox<span>V</span></a>
+    <a href="/" class="back-link">← Home</a>
+  </div>
+
+  <!-- Language switcher -->
+  <div class="lang-switcher">
+    <button class="lang-btn" onclick="setLang('de')">🇩🇪 Deutsch</button>
+    <button class="lang-btn active" onclick="setLang('en')">🇺🇸 English</button>
+    <button class="lang-btn" onclick="setLang('he')">🇮🇱 עברית</button>
+    <button class="lang-btn" onclick="setLang('fr')">🇫🇷 Français</button>
+    <button class="lang-btn" onclick="setLang('es')">🇪🇸 Español</button>
+    <button class="lang-btn" onclick="setLang('ar')">🇸🇦 العربية</button>
+    <button class="lang-btn" onclick="setLang('ru')">🇷🇺 Русский</button>
+  </div>
+
+  <!-- ═══════════ DEUTSCH (TMG §5 compliant) ═══════════ -->
+  <div class="lang-content" id="lang-de">
+    <span class="badge">Rechtliches</span>
+    <h1>Impressum</h1>
+    <p class="doc-meta">Angaben gemäß § 5 TMG · Stand: 8. Mai 2026</p>
+
+    <div class="info-block">
+      <h2>Anbieter</h2>
+      <div class="info-row"><span class="info-label">Name:</span><span class="info-value">Haim Or Shlezinger (Shlez Tech)</span></div>
+      <div class="info-row"><span class="info-label">Anschrift:</span><span class="info-value">Israel</span></div>
+      <div class="info-row"><span class="info-label">E-Mail:</span><span class="info-value"><a href="mailto:legal@stoxv.com">legal@stoxv.com</a></span></div>
+      <div class="info-row"><span class="info-label">Web:</span><span class="info-value"><a href="https://stoxv.com">stoxv.com</a></span></div>
+    </div>
+
+    <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+    <p>Haim Or Shlezinger · <a href="mailto:legal@stoxv.com">legal@stoxv.com</a></p>
+
+    <h2>Vertretung in der Europäischen Union (Art. 27 DSGVO)</h2>
+    <p>Da StoxV außerhalb der EU ansässig ist, wird ein EU-Vertreter im Sinne von Art. 27 DSGVO bestellt. Der Name und die Kontaktdaten werden hier veröffentlicht, sobald die Beauftragung abgeschlossen ist. Bis dahin können sich Betroffene in der EU mit Datenschutzanfragen direkt an <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a> wenden.</p>
+
+    <h2>Online-Streitbeilegung (OS)</h2>
+    <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+    <h2>Haftung für Inhalte</h2>
+    <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
+
+    <h2>Haftung für Links</h2>
+    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p>
+
+    <h2>Urheberrecht</h2>
+    <p>Die durch StoxV erstellten Inhalte und Werke auf diesen Seiten unterliegen dem Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors.</p>
+  </div>
+
+  <!-- ═══════════ ENGLISH ═══════════ -->
+  <div class="lang-content visible" id="lang-en">
+    <span class="badge">Legal</span>
+    <h1>Legal Notice</h1>
+    <p class="doc-meta">Information per § 5 TMG · Last updated: May 8, 2026</p>
+
+    <div class="info-block">
+      <h2>Operator</h2>
+      <div class="info-row"><span class="info-label">Name:</span><span class="info-value">Haim Or Shlezinger (Shlez Tech)</span></div>
+      <div class="info-row"><span class="info-label">Address:</span><span class="info-value">Israel</span></div>
+      <div class="info-row"><span class="info-label">Email:</span><span class="info-value"><a href="mailto:legal@stoxv.com">legal@stoxv.com</a></span></div>
+      <div class="info-row"><span class="info-label">Web:</span><span class="info-value"><a href="https://stoxv.com">stoxv.com</a></span></div>
+    </div>
+
+    <h2>Responsible for content under § 55 (2) RStV</h2>
+    <p>Haim Or Shlezinger · <a href="mailto:legal@stoxv.com">legal@stoxv.com</a></p>
+
+    <h2>EU Representative (GDPR Art. 27)</h2>
+    <p>As StoxV is established outside the EU, an EU representative pursuant to Art. 27 GDPR is being appointed. The representative's name and contact details will be published here once the appointment is finalized. In the meantime, EU data subjects may direct privacy requests to <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a>.</p>
+
+    <h2>Online Dispute Resolution (ODR)</h2>
+    <p>The European Commission provides a platform for online dispute resolution: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>. We are not obliged and not willing to take part in a dispute resolution procedure before a consumer arbitration board.</p>
+
+    <h2>Content Liability</h2>
+    <p>As a service provider, StoxV is responsible for its own content on these pages under § 7 (1) TMG and general laws. Under §§ 8–10 TMG, we are not obliged to monitor transmitted or stored third-party information.</p>
+
+    <h2>Link Liability</h2>
+    <p>Our pages may contain links to external websites. We have no influence over their content; the respective operator is solely responsible for the linked content.</p>
+
+    <h2>Copyright</h2>
+    <p>Content and works on these pages created by StoxV are subject to copyright law. Reproduction, modification, distribution, or any form of exploitation outside the limits of copyright requires the written consent of the respective author.</p>
+  </div>
+
+  <!-- ═══════════ עברית ═══════════ -->
+  <div class="lang-content rtl" id="lang-he">
+    <span class="badge">משפטי</span>
+    <h1>פרטים משפטיים</h1>
+    <p class="doc-meta">לפי דרישות § 5 TMG · עודכן: 8 במאי 2026</p>
+
+    <div class="info-block">
+      <h2>בעל האתר</h2>
+      <div class="info-row"><span class="info-label">שם:</span><span class="info-value">חיים שלזינגר (StoxV)</span></div>
+      <div class="info-row"><span class="info-label">כתובת:</span><span class="info-value">ישראל</span></div>
+      <div class="info-row"><span class="info-label">אימייל:</span><span class="info-value"><a href="mailto:legal@stoxv.com">legal@stoxv.com</a></span></div>
+      <div class="info-row"><span class="info-label">אתר:</span><span class="info-value"><a href="https://stoxv.com">stoxv.com</a></span></div>
+    </div>
+
+    <h2>אחראי על התוכן</h2>
+    <p>חיים שלזינגר · <a href="mailto:legal@stoxv.com">legal@stoxv.com</a></p>
+
+    <h2>נציג באיחוד האירופי (סעיף 27 ל-GDPR)</h2>
+    <p>היות ש-StoxV אינה ממוקמת באיחוד האירופי, מתבצעת כעת מינוי של נציג מורשה לפי סעיף 27 ל-GDPR. שם הנציג ופרטי הקשר יפורסמו כאן עם השלמת המינוי. עד אז, ניתן לפנות בנושאי פרטיות ישירות לכתובת <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a>.</p>
+
+    <h2>יישוב סכסוכים מקוון</h2>
+    <p>הנציבות האירופית מספקת פלטפורמה ליישוב סכסוכים מקוון: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>. אין לנו חובה או נכונות להשתתף בהליכי יישוב סכסוכים בפני גוף בוררות צרכני.</p>
+
+    <h2>אחריות לתוכן</h2>
+    <p>כספק שירות, StoxV אחראית על תוכן שלה על-פי החוק הכללי. בהתאם לסעיפים 8–10 ל-TMG הגרמני, אנו לא מחויבים לפקח על מידע צד שלישי המועבר או המאוחסן.</p>
+
+    <h2>אחריות לקישורים</h2>
+    <p>דפי האתר עשויים להכיל קישורים לאתרים חיצוניים. אין לנו השפעה על תוכנם — האחריות מוטלת על מפעילי האתרים המקושרים.</p>
+
+    <h2>זכויות יוצרים</h2>
+    <p>התוכן והעבודות שיצרה StoxV באתר זה כפופים לחוק זכויות יוצרים. שכפול, עריכה, הפצה או כל ניצול אחר מחוץ לגבולות חוק זכויות יוצרים מחייבים אישור בכתב מהמחבר.</p>
+  </div>
+
+  <!-- ═══════════ FRANÇAIS ═══════════ -->
+  <div class="lang-content" id="lang-fr">
+    <span class="badge">Mentions légales</span>
+    <h1>Mentions légales</h1>
+    <p class="doc-meta">Conformément à § 5 TMG · Dernière mise à jour : 8 mai 2026</p>
+
+    <div class="info-block">
+      <h2>Éditeur</h2>
+      <div class="info-row"><span class="info-label">Nom :</span><span class="info-value">Haim Or Shlezinger (Shlez Tech)</span></div>
+      <div class="info-row"><span class="info-label">Adresse :</span><span class="info-value">Israël</span></div>
+      <div class="info-row"><span class="info-label">Email :</span><span class="info-value"><a href="mailto:legal@stoxv.com">legal@stoxv.com</a></span></div>
+    </div>
+
+    <h2>Représentant UE (RGPD Art. 27)</h2>
+    <p>StoxV étant établie hors de l'UE, un représentant UE conforme à l'article 27 du RGPD est en cours de désignation. Son nom et ses coordonnées seront publiés ici dès la finalisation. Pour toute demande de protection des données, contactez <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a>.</p>
+
+    <h2>Règlement en ligne des litiges</h2>
+    <p>La Commission européenne met à disposition une plateforme de règlement en ligne des litiges : <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>. Nous ne sommes ni tenus ni disposés à participer à une procédure de règlement des litiges devant un organisme d'arbitrage des consommateurs.</p>
+  </div>
+
+  <!-- ═══════════ ESPAÑOL ═══════════ -->
+  <div class="lang-content" id="lang-es">
+    <span class="badge">Aviso legal</span>
+    <h1>Aviso legal</h1>
+    <p class="doc-meta">Información conforme a § 5 TMG · Última actualización: 8 de mayo de 2026</p>
+
+    <div class="info-block">
+      <h2>Operador</h2>
+      <div class="info-row"><span class="info-label">Nombre:</span><span class="info-value">Haim Or Shlezinger (Shlez Tech)</span></div>
+      <div class="info-row"><span class="info-label">Dirección:</span><span class="info-value">Israel</span></div>
+      <div class="info-row"><span class="info-label">Email:</span><span class="info-value"><a href="mailto:legal@stoxv.com">legal@stoxv.com</a></span></div>
+    </div>
+
+    <h2>Representante en la UE (RGPD Art. 27)</h2>
+    <p>Dado que StoxV está establecida fuera de la UE, se está designando un representante de la UE conforme al Art. 27 del RGPD. Su nombre y datos de contacto se publicarán aquí una vez finalizado el nombramiento. Para consultas de privacidad: <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a>.</p>
+
+    <h2>Resolución de litigios en línea</h2>
+    <p>La Comisión Europea ofrece una plataforma de resolución en línea de litigios: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
+  </div>
+
+  <!-- ═══════════ العربية ═══════════ -->
+  <div class="lang-content rtl" id="lang-ar">
+    <span class="badge">قانوني</span>
+    <h1>الإشعار القانوني</h1>
+    <p class="doc-meta">معلومات وفقاً للمادة 5 TMG · آخر تحديث: 8 مايو 2026</p>
+
+    <div class="info-block">
+      <h2>المشغّل</h2>
+      <div class="info-row"><span class="info-label">الاسم:</span><span class="info-value">حاييم شليزينجر (StoxV)</span></div>
+      <div class="info-row"><span class="info-label">العنوان:</span><span class="info-value">إسرائيل</span></div>
+      <div class="info-row"><span class="info-label">البريد:</span><span class="info-value"><a href="mailto:legal@stoxv.com">legal@stoxv.com</a></span></div>
+    </div>
+
+    <h2>الممثل في الاتحاد الأوروبي (المادة 27 GDPR)</h2>
+    <p>نظراً لأن StoxV مقرها خارج الاتحاد الأوروبي، يجري تعيين ممثل وفقاً للمادة 27 من GDPR. لاستفسارات الخصوصية: <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a>.</p>
+  </div>
+
+  <!-- ═══════════ РУССКИЙ ═══════════ -->
+  <div class="lang-content" id="lang-ru">
+    <span class="badge">Правовая информация</span>
+    <h1>Правовая информация</h1>
+    <p class="doc-meta">Согласно § 5 TMG · Последнее обновление: 8 мая 2026</p>
+
+    <div class="info-block">
+      <h2>Оператор</h2>
+      <div class="info-row"><span class="info-label">Имя:</span><span class="info-value">Хаим Шлезингер (StoxV)</span></div>
+      <div class="info-row"><span class="info-label">Адрес:</span><span class="info-value">Израиль</span></div>
+      <div class="info-row"><span class="info-label">Email:</span><span class="info-value"><a href="mailto:legal@stoxv.com">legal@stoxv.com</a></span></div>
+    </div>
+
+    <h2>Представитель в ЕС (Ст. 27 GDPR)</h2>
+    <p>Поскольку StoxV находится за пределами ЕС, в настоящее время назначается представитель в соответствии со ст. 27 GDPR. Для запросов о защите данных: <a href="mailto:privacy@stoxv.com">privacy@stoxv.com</a>.</p>
+  </div>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('visible'));
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('lang-' + lang)?.classList.add('visible');
+    [...document.querySelectorAll('.lang-btn')].find(b => b.getAttribute('onclick')?.includes(`'${lang}'`))?.classList.add('active');
+    document.getElementById('html-root').setAttribute('lang', lang);
+    document.getElementById('html-root').setAttribute('dir', ['he', 'ar'].includes(lang) ? 'rtl' : 'ltr');
+  }
+  // Auto-pick language from browser (German by default — this page exists primarily for German legal compliance)
+  const browserLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (['de','en','he','fr','es','ar','ru'].includes(browserLang)) setLang(browserLang);
+</script>
+</body>
+</html>
