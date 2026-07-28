@@ -1,14 +1,14 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/privacy.html",   "destination": "https://www.stoxv.com/privacy",   "permanent": false },
-    { "source": "/privacy",        "destination": "https://www.stoxv.com/privacy",   "permanent": false },
-    { "source": "/terms.html",     "destination": "https://www.stoxv.com/terms",     "permanent": false },
-    { "source": "/terms",          "destination": "https://www.stoxv.com/terms",     "permanent": false },
-    { "source": "/impressum.html", "destination": "https://www.stoxv.com/impressum", "permanent": false },
-    { "source": "/impressum",      "destination": "https://www.stoxv.com/impressum", "permanent": false },
-    { "source": "/",               "destination": "https://www.stoxv.com/",          "permanent": false },
-    { "source": "/:path*",         "destination": "https://www.stoxv.com/",          "permanent": false }
+    { "source": "/privacy.html",   "destination": "https://www.stoxv.com/privacy",   "permanent": true },
+    { "source": "/privacy",        "destination": "https://www.stoxv.com/privacy",   "permanent": true },
+    { "source": "/terms.html",     "destination": "https://www.stoxv.com/terms",     "permanent": true },
+    { "source": "/terms",          "destination": "https://www.stoxv.com/terms",     "permanent": true },
+    { "source": "/impressum.html", "destination": "https://www.stoxv.com/impressum", "permanent": true },
+    { "source": "/impressum",      "destination": "https://www.stoxv.com/impressum", "permanent": true },
+    { "source": "/",               "destination": "https://www.stoxv.com/",          "permanent": true },
+    { "source": "/:path*",         "destination": "https://www.stoxv.com/",          "permanent": true }
   ]
 }
